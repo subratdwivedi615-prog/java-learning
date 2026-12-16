@@ -71,3 +71,40 @@ java-learning/
 
 ## Author
 Subrat Dwivedi
+
+
+---
+
+# WinGo Live Predictor (index.html)
+
+A standalone, single-file browser dashboard for viewing recent WinGo results and calculating a simple pattern-based estimate. The entire interface, styling, and JavaScript are contained in `index.html`; it uses no third-party library or CDN.
+
+## How to use
+
+1. Open the repository's `index.html` file (or enable GitHub Pages to publish it as a website).
+2. Select a game: WinGo 30S, 1M, 3M, or 5M.
+3. Press **Connect** to fetch the latest 50 results.
+4. Leave **Auto-refresh · 20 sec** checked to refresh the history automatically every 20 seconds. Uncheck it to stop automatic refresh.
+5. Review the latest results, pattern reasoning, and heuristic estimate. At least 10 valid results are required before an estimate is shown.
+
+The selected game is remembered in the browser using localStorage.
+
+## Data source
+
+The page requests the history endpoint for the selected game from:
+
+`https://draw-ar-lottery01.com/WinGo/{GAME}/GetHistoryIssuePage.json`
+
+The request includes a timestamp and asks for 50 records. The browser must be able to reach the endpoint and the remote server must permit cross-origin requests (CORS). If the request fails, the page displays an error instead of inventing results.
+
+## How the estimate is calculated
+
+- Big = 5–9; Small = 0–4.
+- Green = 1, 3, 7, 9; Red = 2, 4, 6, 8; Violet = 0, 5.
+- The page counts historical next outcomes after the latest digit, checks the current Big/Small run, measures the overall size ratio, and counts colour transitions after the latest colour.
+- The most frequent following digit on the selected side is displayed. If there is no matching digit history, a fallback digit is shown.
+- Confidence labels are based only on separation between the heuristic scores.
+
+## Important limitations
+
+This is an educational pattern-analysis display, **not a reliable predictor of random lottery outcomes**. Historical patterns do not make a future result more likely. The displayed confidence is not a calibrated probability or a guarantee. Do not use it as a basis for betting or risking money.
