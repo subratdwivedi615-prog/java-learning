@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INDIA CLUB</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#e9e9e9;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#2b2b2b;display:flex;justify-content:center}
+.shell{width:430px;max-width:100%;height:100vh;max-height:900px;background:#f5f5f5;position:relative;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 0 1px #ddd}
+.view{flex:1;overflow-y:auto;padding-bottom:70px}.view::-webkit-scrollbar{width:0}
+button{font-family:inherit;cursor:pointer;border:0;background:none}
+.hidden{display:none!important}
+.dice{width:26px;height:26px;color:#ff5252;flex:0 0 auto}
+.top{background:#ff5252;padding:26px 20px 30px;text-align:center;color:#fff;border-radius:0 0 26px 26px}
+.top .dice{color:#fff;width:52px;height:52px;margin:0 auto}.top h1{margin:6px 0 4px;font-size:23px;letter-spacing:1px}.top p{margin:0;font-size:11px;opacity:.9}
+.card{background:#fff;margin:16px;border-radius:16px;padding:18px}
+.tabs{display:flex;border-bottom:1px solid #eee;margin-bottom:16px}.tabs button{flex:1;padding:10px;font-size:14px;color:#888;border-bottom:2px solid transparent}.tabs button.on{color:#ff5252;border-bottom-color:#ff5252;font-weight:600}
+.field{display:flex;align-items:center;gap:8px;border:1px solid #e3e3e3;border-radius:12px;padding:12px;margin-bottom:12px}
+.field input,.field select{border:0;outline:0;flex:1;font-size:15px;background:none;min-width:0;font-family:inherit}
+.field .pre{color:#666;font-size:14px;border-right:1px solid #e3e3e3;padding-right:8px}
+.row{display:flex;justify-content:space-between;font-size:12px;color:#777;margin-bottom:16px}
+.btn{width:100%;padding:14px;border-radius:26px;background:#ff5252;color:#fff;font-size:15px;font-weight:600}.btn:active{transform:scale(.98)}
+.btn.ghost{background:#fff;color:#ff5252;border:1.5px solid #ff5252;margin-top:10px}.btn.dark{background:#333}
+.center{text-align:center;font-size:13px;color:#777;margin-top:14px}.center a{color:#ff5252;font-weight:600;text-decoration:none}
+.appdl{margin:16px;border:1.5px solid #ff5252;border-radius:14px;padding:14px;text-align:center;color:#ff5252;font-weight:600;font-size:13px;background:#fff}
+.hd{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#fff;position:sticky;top:0;z-index:20}.hd h2{margin:0;font-size:17px;color:#ff5252;flex:1}
+.icobtn{width:32px;height:32px;border-radius:50%;background:#ff5252;color:#fff;font-size:14px}
+.marq{display:flex;align-items:center;gap:8px;background:#fff;padding:7px 12px;font-size:12px;color:#555}
+.marq .txt{flex:1;overflow:hidden;white-space:nowrap}.marq .txt span{display:inline-block;animation:sl 16s linear infinite;padding-left:100%}
+@keyframes sl{to{transform:translateX(-100%)}}
+.dotred{position:relative}.badge{position:absolute;top:-4px;right:-6px;background:#ff5252;color:#fff;font-size:8px;font-weight:800;min-width:13px;height:13px;border-radius:8px;display:grid;place-items:center;padding:0 3px}
+.car{margin:10px 14px;border-radius:16px;height:132px;position:relative;overflow:hidden}
+.car .slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 18px;color:#fff;opacity:0;transition:.5s}
+.car .slide.on{opacity:1}.car .slide .em{font-size:30px}.car .slide b{font-size:16px;margin-top:6px}.car .slide small{font-size:11px;opacity:.9}
+.dots{position:absolute;bottom:8px;width:100%;display:flex;gap:5px;justify-content:center}.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55)}.dots i.on{background:#fff;width:14px}
+.wal{display:flex;align-items:center;gap:8px;margin:12px 14px;background:#fff;border-radius:14px;padding:12px}
+.wal .lbl{font-size:11px;color:#888}.wal .amt{font-size:19px;font-weight:800}.wal .grow{flex:1}
+.mini{padding:8px 13px;border-radius:20px;font-size:11px;font-weight:700;color:#fff}
+.orange{background:#ff9f43}.redb{background:#ff5252}.green{background:#12b76a}
+.promos{display:flex;gap:10px;margin:0 14px}
+.promo{flex:1;border-radius:14px;padding:12px;color:#fff;font-weight:700;font-size:13px;min-height:64px;display:flex;align-items:flex-end}
+.p1{background:linear-gradient(135deg,#ffb347,#ff6b9d)}.p2{background:linear-gradient(135deg,#a855f7,#ec4899)}
+.search{margin:10px 14px;display:flex;gap:8px;background:#fff;border-radius:22px;padding:10px 14px;align-items:center}
+.search input{border:0;outline:0;flex:1;font-size:13px;background:none}
+.tabsrow{display:flex;gap:8px;overflow-x:auto;padding:12px 14px;scrollbar-width:none}.tabsrow::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;padding:8px 14px;border-radius:20px;background:#fff;color:#666;font-size:12px;font-weight:600}
+.cat.on{color:#ff5252;box-shadow:0 2px 8px rgba(255,82,82,.35)}
+.sechead{display:flex;align-items:center;gap:6px;padding:4px 14px}.sechead h3{margin:0;font-size:15px;flex:1}
+.sechead button{background:#fff;width:26px;height:26px;border-radius:50%;color:#ff5252;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.rec{display:flex;gap:10px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}.rec::-webkit-scrollbar{display:none}.rec .tile{flex:0 0 104px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:6px 14px 20px}
+.tile{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:6px;transition:transform .12s}
+.tile:active{transform:scale(.94)}
+.tile .tname{font-size:12px;font-weight:800;color:#fff;text-align:center;text-shadow:0 2px 6px rgba(0,0,0,.55);line-height:1.15}
+.tile .prov{position:absolute;top:5px;right:5px;background:rgba(0,0,0,.55);color:#fff;font-size:8px;font-weight:700;padding:2px 5px;border-radius:4px}
+.tile .strip{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font-size:9px;font-weight:700;text-transform:uppercase;padding:12px 4px 4px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{position:absolute;bottom:66px;left:50%;transform:translateX(-50%);background:#ff5252;color:#fff;padding:7px 14px;border-radius:20px;font-size:11px;font-weight:700;z-index:30;white-space:nowrap}
+.nav{display:flex;padding:8px 0 10px;background:#fff;border-top:1px solid #eee;position:relative;z-index:25}
+.nav button{flex:1;font-size:10px;color:#999;display:flex;flex-direction:column;align-items:center;gap:3px}.nav button.on{color:#ff5252}
+.nav .ic{font-size:18px}.nav .mid{flex:0 0 62px;position:relative}
+.nav .coin{position:absolute;top:-24px;left:50%;transform:translateX(-50%);width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#ffd76e,#f5a623);color:#8a5b00;font-size:9px;font-weight:800;display:grid;place-items:center;text-align:center;line-height:1.1}
+.phd{display:flex;align-items:center;gap:10px;background:#fff;padding:12px 14px;position:sticky;top:0;z-index:10}.phd h2{margin:0;font-size:16px;flex:1}.phd button{font-size:20px;color:#ff5252}
+.item{display:flex;align-items:center;gap:10px;background:#fff;margin:10px 14px;padding:12px;border-radius:12px;font-size:13px}.item .grow{flex:1}
+.win{color:#12b76a;font-weight:700}.loss{color:#ff5252;font-weight:700}
+.acc{background:linear-gradient(135deg,#ff5252,#ff8a5c);color:#fff;padding:20px;text-align:center}
+.acc .av{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;margin:0 auto 8px;font-size:28px}
+.ring{width:88px;height:88px;margin:12px auto;border-radius:50%;border:5px solid #ff5252;display:grid;place-items:center;font-size:22px;font-weight:800;color:#ff5252}
+.circ{display:flex;gap:10px;justify-content:center;margin:10px}.circ button{width:66px;height:66px;border-radius:50%;color:#fff;font-weight:700;font-size:11px}
+.g{background:#12b76a}.v{background:#7c3aed}.r{background:#ff5252}
+.chips{display:flex;gap:8px;justify-content:center;margin:10px;flex-wrap:wrap}.chips button{padding:8px 14px;border-radius:20px;background:#fff;border:1px solid #ddd;font-size:12px;font-weight:700}.chips button.on{background:#ff5252;color:#fff}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 14px}.nums button{padding:9px 0;border-radius:8px;background:#fff;border:1px solid #eee;font-weight:800;font-size:14px}
+.trend{display:flex;gap:4px;margin:8px 14px}.trend i{width:16px;height:16px;border-radius:50%;color:#fff;font-size:9px;font-weight:800;display:grid;place-items:center}
+.hist{margin:10px 14px;background:#fff;border-radius:12px;overflow:hidden;max-height:200px;overflow-y:auto}
+.hist div{display:flex;justify-content:space-between;padding:8px 12px;font-size:11px;border-bottom:1px solid #f3f3f3}
+.modal{position:absolute;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:60;padding:20px}
+.mbox{background:#fff;border-radius:16px;padding:22px;text-align:center;max-width:300px;width:100%}
+.toast{position:absolute;bottom:130px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;font-size:12px;z-index:80;max-width:80%;text-align:center}
+.balcard{background:linear-gradient(135deg,#ff5252,#ff8a5c);color:#fff;margin:14px;border-radius:16px;padding:18px;text-align:center}.balcard .b{font-size:26px;font-weight:800}
+.stats{display:flex;gap:8px;margin:0 14px}.stat{flex:1;background:#fff;border-radius:12px;padding:10px;text-align:center;font-size:11px;color:#888}.stat b{display:block;font-size:13px;color:#2b2b2b}
+.pillrow{display:flex;gap:6px;padding:12px 14px;overflow-x:auto;scrollbar-width:none}.pillrow::-webkit-scrollbar{display:none}
+.pillrow button{padding:6px 12px;border-radius:16px;background:#fff;font-size:11px;color:#666;border:1px solid #eee;white-space:nowrap}.pillrow button.on{background:#ff5252;color:#fff}
+.qr{width:150px;height:150px;margin:8px auto;display:block;background:#fff;padding:6px;border:1px solid #eee;border-radius:8px}
+.upibox{display:flex;align-items:center;gap:8px;background:#f7f7f7;border-radius:10px;padding:10px;font-size:13px;margin:8px 0}.upibox b{flex:1;font-family:monospace}
+.tag{font-size:10px;padding:2px 7px;border-radius:10px;font-weight:700}.tag.p{background:#fff3cd;color:#a06b00}.tag.s{background:#d4f5e2;color:#0a7a45}.tag.f{background:#ffe0e0;color:#c62828}
+.adminhd{background:#1e1e2e;color:#fff;padding:14px;display:flex;align-items:center;gap:10px}.adminhd b{flex:1;font-size:15px}
+.empty{text-align:center;padding:30px 20px;color:#999;font-size:13px}.empty .e{font-size:34px;display:block;margin-bottom:8px}
+.avi{height:200px;margin:14px;border-radius:16px;background:linear-gradient(180deg,#12172b,#1e2440);position:relative;overflow:hidden;display:grid;place-items:center}
+.avi .mx{font-size:40px;font-weight:900;color:#fff;z-index:2}.avi .plane{position:absolute;font-size:26px}.avi.crash .mx{color:#ff5252}
+.faq{background:#fff;margin:10px 14px;border-radius:12px;padding:12px;font-size:13px}.faq summary{font-weight:700;cursor:pointer}.faq p{color:#666;font-size:12px;margin:8px 0 0}
+.dicebox{display:flex;gap:10px;justify-content:center;margin:14px}.dicebox div{width:56px;height:56px;border-radius:12px;background:#fff;border:1px solid #eee;display:grid;place-items:center;font-size:24px;font-weight:800}
+.digits{display:flex;gap:8px;justify-content:center;margin:14px}.digits div{width:46px;height:56px;border-radius:10px;background:#fff;border:1px solid #eee;display:grid;place-items:center;font-size:22px;font-weight:800;color:#ff5252}
+.reels{display:flex;gap:8px;justify-content:center;margin:16px;background:#141b2e;padding:14px;border-radius:16px}.reels div{width:80px;height:96px;background:#fff;border-radius:12px;display:grid;place-items:center;font-size:38px}
+.pool{position:relative;height:200px;margin:14px;border-radius:16px;background:linear-gradient(180deg,#0b3d5c,#0a5a7a);overflow:hidden}.fish{position:absolute;font-size:26px}
+.mines{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px}.mines button{aspect-ratio:1;border-radius:10px;background:#fff;border:1px solid #eee;font-size:18px}.mines button.safe{background:#d4f5e2}.mines button.bomb{background:#ffe0e0}
+.plink{height:180px;margin:14px;position:relative;border-radius:16px;background:#141b2e;overflow:hidden}
+.plink .ball{position:absolute;width:12px;height:12px;border-radius:50%;background:#ffd76e;transition:.5s;left:50%;top:6px}
+.plink .slots{position:absolute;bottom:0;width:100%;display:flex}.plink .slots span{flex:1;text-align:center;font-size:9px;color:#fff;padding:3px 0;background:rgba(255,255,255,.08)}
+.big{text-align:center;font-size:40px;font-weight:900;margin:16px;color:#ff5252}
+.match{background:#fff;margin:10px 14px;border-radius:12px;padding:12px;font-size:13px}.match .teams{display:flex;gap:8px;margin-top:8px}.match .teams button{flex:1;padding:10px;border-radius:8px;background:#f5f5f5;font-size:12px;font-weight:700}
+.cards2{display:flex;gap:20px;justify-content:center;margin:16px}.cards2 div{width:70px;height:96px;border-radius:10px;background:#fff;border:1px solid #ddd;display:grid;place-items:center;font-size:26px;font-weight:800}
+.splash{position:absolute;inset:0;background:linear-gradient(160deg,#ff5252,#ff8a5c);display:grid;place-items:center;z-index:200;color:#fff;text-align:center}
+.splash .dice{color:#fff;width:84px;height:84px}.splash h1{font-size:26px;letter-spacing:3px;margin:14px 0 4px}
+.spin{width:38px;height:38px;border:3px solid #ffd0d0;border-top-color:#ff5252;border-radius:50%;margin:0 auto 12px;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+</style></head>
+<body>
+<div class="shell"><div class="view" id="view"><div class="hd"><svg viewBox="0 0 24 24" class="dice"><rect x="3" y="3" width="18" height="18" rx="5" fill="currentColor"></rect><circle cx="8.5" cy="8.5" r="1.6" fill="#fff"></circle><circle cx="15.5" cy="8.5" r="1.6" fill="#fff"></circle><circle cx="12" cy="12" r="1.6" fill="#fff"></circle><circle cx="8.5" cy="15.5" r="1.6" fill="#fff"></circle><circle cx="15.5" cy="15.5" r="1.6" fill="#fff"></circle></svg><h2>INDIA CLUB</h2><button class="icobtn" id="dl">💾</button></div><div class="marq"><span>🔊</span><div class="txt"><span>Welcome to INDIA CLUB · Daily bonus 5% · Withdrawal 10 AM – 8 PM</span></div><span class="dotred" id="bell">✉️</span></div><div class="car" id="car"><div class="slide" style="background:linear-gradient(135deg,#ff5252,#ff8a5c)"><span class="em">🎁</span><b>Welcome Bonus ₹500</b><small>Pehli deposit pe credit</small></div><div class="slide" style="background:linear-gradient(135deg,#f5a623,#ff6b6b)"><span class="em">💰</span><b>Daily 5% Bonus</b><small>Har deposit pe extra</small></div><div class="slide on" style="background:linear-gradient(135deg,#7c3aed,#ec4899)"><span class="em">🤝</span><b>Invite &amp; Earn ₹100</b><small>Dost bulao</small></div><div class="slide " style="background:linear-gradient(135deg,#0ea5e9,#6366f1)"><span class="em">🚀</span><b>Win Go Jackpot</b><small>Har 1 minute result</small></div><div class="dots" id="dots"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i></div></div><div class="wal"><span>🪙</span><div class="grow"><div class="lbl">Wallet Balance</div><div class="amt" id="bal">₹280.00</div></div><button class="mini orange" id="wd">↑ Withdraw</button><button class="mini redb" id="dp">↓ Deposit</button></div><div class="promos"><div class="promo p1" id="wheel">🎡 Wheel of fortune</div><div class="promo p2" id="vip">👑 VIP</div></div><div class="search">🔍<input id="q" placeholder="Game search" value=""></div><div class="tabsrow" id="tabs"><button class="cat on" data-cat="lobby">🏠 Lobby</button><button class="cat " data-cat="mini">🎮 Mini game</button><button class="cat " data-cat="slots">🎰 Slots</button><button class="cat " data-cat="card">🃏 Card</button><button class="cat " data-cat="fishing">🎣 Fishing</button><button class="cat " data-cat="crash">🚀 Crash</button><button class="cat " data-cat="lottery">🎟️ Lottery</button><button class="cat " data-cat="sports">⚽ Sports</button></div><div class="sechead"><h3>🕘 Recently Played</h3></div><div class="rec" id="rec2"><button class="tile" data-id="g24" style="background:linear-gradient(135deg,hsl(131 85% 55%),hsl(174 88% 36%))"><span class="prov">JILI</span><span class="tname">Win Go 1Min</span><span class="strip">Win Go 1Min</span></button><button class="tile" data-id="g39" style="background:linear-gradient(135deg,hsl(326 85% 55%),hsl(9 88% 36%))"><span class="prov">JILI</span><span class="tname">Fortune Gems 500</span><span class="strip">Fortune Gems 500</span></button><button class="tile" data-id="g3" style="background:linear-gradient(135deg,hsl(74 85% 55%),hsl(117 88% 36%))"><span class="prov">JILI</span><span class="tname">Fortune Gems 500</span><span class="strip">Fortune Gems 500</span></button><button class="tile" data-id="g4" style="background:linear-gradient(135deg,hsl(111 85% 55%),hsl(154 88% 36%))"><span class="prov">JILI</span><span class="tname">Fortune Gems 3</span><span class="strip">Fortune Gems 3</span></button><button class="tile" data-id="g1" style="background:linear-gradient(135deg,hsl(0 85% 55%),hsl(43 88% 36%))"><span class="prov">JILI</span><span class="tname">Golden Empire</span><span class="strip">Golden Empire</span></button></div><div class="sechead"><h3>⭐ Recommended</h3><button id="rl">‹</button><button id="rr">›</button></div><div class="rec" id="rec"><button class="tile" data-id="g1" style="background:linear-gradient(135deg,hsl(0 85% 55%),hsl(43 88% 36%))"><span class="prov">JILI</span><span class="tname">Golden Empire</span><span class="strip">Golden Empire</span></button><button class="tile" data-id="g3" style="background:linear-gradient(135deg,hsl(74 85% 55%),hsl(117 88% 36%))"><span class="prov">JILI</span><span class="tname">Fortune Gems 500</span><span class="strip">Fortune Gems 500</span></button><button class="tile" data-id="g20" style="background:linear-gradient(135deg,hsl(343 85% 55%),hsl(26 88% 36%))"><span class="prov">SPRIBE</span><span class="tname">Aviator</span><span class="strip">Aviator</span></button><button class="tile" data-id="g7" style="background:linear-gradient(135deg,hsl(222 85% 55%),hsl(265 88% 36%))"><span class="prov">JILI</span><span class="tname">Super Ace Deluxe</span><span class="strip">Super Ace Deluxe</span></button><button class="tile" data-id="g14" style="background:linear-gradient(135deg,hsl(121 85% 55%),hsl(164 88% 36%))"><span class="prov">JILI</span><span class="tname">Jackpot Fishing</span><span class="strip">Jackpot Fishing</span></button><button class="tile" data-id="g8" style="background:linear-gradient(135deg,hsl(259 85% 55%),hsl(302 88% 36%))"><span class="prov">JILI</span><span class="tname">Money Coming</span><span class="strip">Money Coming</span></button></div><div class="grid" id="grid"><button class="tile" data-id="g1" style="background:linear-gradient(135deg,hsl(0 85% 55%),hsl(43 88% 36%))"><span class="prov">JILI</span><span class="tname">Golden Empire</span><span class="strip">Golden Empire</span></button><button class="tile" data-id="g2" style="background:linear-gradient(135deg,hsl(37 85% 55%),hsl(80 88% 36%))"><span class="prov">JILI</span><span class="tname">Fortune Gems</span><span class="strip">Fortune Gems</span></button><button class="tile" data-id="g3" style="background:linear-gradient(135deg,hsl(74 85% 55%),hsl(117 88% 36%))"><span class="prov">JILI</span><span class="tname">Fortune Gems 500</span><span class="strip">Fortune Gems 500</span></button><button class="tile" data-id="g4" style="background:linear-gradient(135deg,hsl(111 85% 55%),hsl(154 88% 36%))"><span class="prov">JILI</span><span class="tname">Fortune Gems 3</span><span class="strip">Fortune Gems 3</span></button><button class="tile" data-id="g5" style="background:linear-gradient(135deg,hsl(148 85% 55%),hsl(191 88% 36%))"><span class="prov">JILI</span><span class="tname">Fortune Garuda 500</span><span class="strip">Fortune Garuda 500</span></button><button class="tile" data-id="g6" style="background:linear-gradient(135deg,hsl(185 85% 55%),hsl(228 88% 36%))"><span class="prov">JILI</span><span class="tname">Super Ace</span><span class="strip">Super Ace</span></button><button class="tile" data-id="g7" style="background:linear-gradient(135deg,hsl(222 85% 55%),hsl(265 88% 36%))"><span class="prov">JILI</span><span class="tname">Super Ace Deluxe</span><span class="strip">Super Ace Deluxe</span></button><button class="tile" data-id="g8" style="background:linear-gradient(135deg,hsl(259 85% 55%),hsl(302 88% 36%))"><span class="prov">JILI</span><span class="tname">Money Coming</span><span class="strip">Money Coming</span></button><button class="tile" data-id="g9" style="background:linear-gradient(135deg,hsl(296 85% 55%),hsl(339 88% 36%))"><span class="prov">JILI</span><span class="tname">Boxing King</span><span class="strip">Boxing King</span></button><button class="tile" data-id="g10" style="background:linear-gradient(135deg,hsl(333 85% 55%),hsl(16 88% 36%))"><span class="prov">JILI</span><span class="tname">Fortune Coins</span><span class="strip">Fortune Coins</span></button><button class="tile" data-id="g11" style="background:linear-gradient(135deg,hsl(10 85% 55%),hsl(53 88% 36%))"><span class="prov">JILI</span><span class="tname">Crazy 777</span><span class="strip">Crazy 777</span></button><button class="tile" data-id="g12" style="background:linear-gradient(135deg,hsl(47 85% 55%),hsl(90 88% 36%))"><span class="prov">JILI</span><span class="tname">Wild Ace</span><span class="strip">Wild Ace</span></button><button class="tile" data-id="g13" style="background:linear-gradient(135deg,hsl(84 85% 55%),hsl(127 88% 36%))"><span class="prov">JILI</span><span class="tname">Expanded Bets</span><span class="strip">Expanded Bets</span></button><button class="tile" data-id="g14" style="background:linear-gradient(135deg,hsl(121 85% 55%),hsl(164 88% 36%))"><span class="prov">JILI</span><span class="tname">Jackpot Fishing</span><span class="strip">Jackpot Fishing</span></button><button class="tile" data-id="g15" style="background:linear-gradient(135deg,hsl(158 85% 55%),hsl(201 88% 36%))"><span class="prov">JILI</span><span class="tname">Dinosaur Tycoon</span><span class="strip">Dinosaur Tycoon</span></button><button class="tile" data-id="g16" style="background:linear-gradient(135deg,hsl(195 85% 55%),hsl(238 88% 36%))"><span class="prov">JILI</span><span class="tname">Dragon Fortune</span><span class="strip">Dragon Fortune</span></button><button class="tile" data-id="g17" style="background:linear-gradient(135deg,hsl(232 85% 55%),hsl(275 88% 36%))"><span class="prov">JILI</span><span class="tname">Boom Legend</span><span class="strip">Boom Legend</span></button><button class="tile" data-id="g18" style="background:linear-gradient(135deg,hsl(269 85% 55%),hsl(312 88% 36%))"><span class="prov">PG</span><span class="tname">Mines</span><span class="strip">Mines</span></button><button class="tile" data-id="g19" style="background:linear-gradient(135deg,hsl(306 85% 55%),hsl(349 88% 36%))"><span class="prov">SPRIBE</span><span class="tname">Plinko</span><span class="strip">Plinko</span></button><button class="tile" data-id="g20" style="background:linear-gradient(135deg,hsl(343 85% 55%),hsl(26 88% 36%))"><span class="prov">SPRIBE</span><span class="tname">Aviator</span><span class="strip">Aviator</span></button><button class="tile" data-id="g21" style="background:linear-gradient(135deg,hsl(20 85% 55%),hsl(63 88% 36%))"><span class="prov">PG</span><span class="tname">Spaceman</span><span class="strip">Spaceman</span></button><button class="tile" data-id="g22" style="background:linear-gradient(135deg,hsl(57 85% 55%),hsl(100 88% 36%))"><span class="prov">EVO</span><span class="tname">Teen Patti</span><span class="strip">Teen Patti</span></button><button class="tile" data-id="g23" style="background:linear-gradient(135deg,hsl(94 85% 55%),hsl(137 88% 36%))"><span class="prov">EVO</span><span class="tname">Dragon Tiger</span><span class="strip">Dragon Tiger</span></button><button class="tile" data-id="g24" style="background:linear-gradient(135deg,hsl(131 85% 55%),hsl(174 88% 36%))"><span class="prov">JILI</span><span class="tname">Win Go 1Min</span><span class="strip">Win Go 1Min</span></button></div></div>
+<div class="pill" id="pill">🎁 Get ₹28 · Add to Desktop</div>
+<div class="nav" id="nav">
+<button data-go="home" data-k="home" class="on"><span class="ic">🏠</span>Home</button>
+<button data-go="activity" data-k="activity" class=""><span class="ic">📋</span>Activity</button>
+<button class="mid" id="coin"><span class="coin">Get ₹500</span></button>
+<button data-go="promotion" data-k="promotion"><span class="ic">🎁</span>Promotion</button>
+<button data-go="account" data-k="account" class=""><span class="ic">👤</span>Account</button></div>
+<div class="modal hidden" id="modal"></div><div class="toast hidden" id="toast">🏆 ₹20</div></div>
+<script>
+(function(){
+const view=document.getElementById('view'),nav=document.getElementById('nav'),pill=document.getElementById('pill');
+const modalEl=document.getElementById('modal'),toastEl=document.getElementById('toast');
+const CUR='ic_cur',USERS='ic_users',TX='ic_tx',BANKS='ic_banks',NOTES='ic_notes',CLAIM='ic_claim',ADM='ic_admin',NEXT='ic_next',NOTICE='ic_notice',SEEN='ic_seen',RECENT='ic_recent';
+const RAW="lobby|Golden Empire|JILI,lobby|Fortune Gems|JILI,lobby|Fortune Gems 500|JILI,lobby|Fortune Gems 3|JILI,lobby|Fortune Garuda 500|JILI,lobby|Super Ace|JILI,lobby|Super Ace Deluxe|JILI,lobby|Money Coming|JILI,lobby|Boxing King|JILI,lobby|Fortune Coins|JILI,lobby|Crazy 777|JILI,lobby|Wild Ace|JILI,lobby|Expanded Bets|JILI,lobby|Jackpot Fishing|JILI,lobby|Dinosaur Tycoon|JILI,lobby|Dragon Fortune|JILI,lobby|Boom Legend|JILI,lobby|Mines|PG,lobby|Plinko|SPRIBE,lobby|Aviator|SPRIBE,lobby|Spaceman|PG,lobby|Teen Patti|EVO,lobby|Dragon Tiger|EVO,lobby|Win Go 1Min|JILI,mini|Mines|PG,mini|Plinko|SPRIBE,mini|Dice|PG,mini|Keno|PG,mini|Limbo|SPRIBE,mini|Wheel|PG,mini|Hilo|PG,mini|Tower|PG,mini|Coin Flip|PG,mini|Lucky Number|PG,mini|Colour Prediction|JILI,mini|Mini Roulette|EVO,slots|Golden Empire|JILI,slots|Fortune Gems|JILI,slots|Fortune Gems 500|JILI,slots|Fortune Gems 3|JILI,slots|Fortune Garuda 500|JILI,slots|Super Ace|JILI,slots|Super Ace Deluxe|JILI,slots|Money Coming|JILI,slots|Boxing King|JILI,slots|Fortune Coins|JILI,slots|Crazy 777|JILI,slots|Wild Ace|JILI,slots|Expanded Bets|JILI,card|Teen Patti|EVO,card|Andar Bahar|EVO,card|Dragon Tiger|EVO,card|Blackjack|EVO,card|Baccarat|EVO,card|3 Patti|EVO,card|Poker|EVO,card|Casino War|EVO,card|7 Up Down|EVO,card|Muflis Teen Patti|EVO,card|29 Card|EVO,card|Callbreak|EVO,fishing|Jackpot Fishing|JILI,fishing|Dinosaur Tycoon|JILI,fishing|Dragon Fortune|JILI,fishing|Boom Legend|JILI,fishing|Mega Fishing|JILI,fishing|Happy Fishing|JILI,fishing|Spirit Tide Legend|JILI,fishing|Fighter Fire|JILI,fishing|Paradise|JILI,fishing|OneShot Fishing|JILI,fishing|Lucky Fishing|JILI,fishing|Hero of Fishing|JILI,crash|Aviator|SPRIBE,crash|Aviator 10 SEC|SPRIBE,crash|Spaceman|PG,crash|Crash|SPRIBE,crash|JetX|SPRIBE,crash|Balloon|PG,crash|Rocket Crash|PG,crash|Zeppelin|PG,crash|Double|PG,crash|Hi-Lo Crash|PG,crash|Turbo|PG,crash|Skyfall|PG,lottery|Win Go 1Min|JILI,lottery|Win Go 3Min|JILI,lottery|Win Go 5Min|JILI,lottery|Win Go 10Min|JILI,lottery|K3|JILI,lottery|5D|JILI,lottery|TRX|JILI,lottery|Lottery|JILI,lottery|Keno|JILI,lottery|Bingo|JILI,lottery|Thunderball|JILI,lottery|Lotto|JILI,sports|Cricket|EVO,sports|Football|EVO,sports|Tennis|EVO,sports|Kabaddi|EVO,sports|Horse Racing|EVO,sports|Virtual Sports|EVO,sports|eSports|EVO,sports|Basketball|EVO,sports|Volleyball|EVO,sports|F1|EVO,sports|Table Tennis|EVO,sports|Badminton|EVO";
+const games=RAW.split(',').map(function(s,i){var p=s.split('|'),h1=(i*37)%360,h2=(h1+43)%360;
+return{id:'g'+(i+1),name:p[1],category:p[0],provider:p[2],gradient:'linear-gradient(135deg,hsl('+h1+' 85% 55%),hsl('+h2+' 88% 36%))'};});
+const DICE='<svg viewBox="0 0 24 24" class="dice"><rect x="3" y="3" width="18" height="18" rx="5" fill="currentColor"/><circle cx="8.5" cy="8.5" r="1.6" fill="#fff"/><circle cx="15.5" cy="8.5" r="1.6" fill="#fff"/><circle cx="12" cy="12" r="1.6" fill="#fff"/><circle cx="8.5" cy="15.5" r="1.6" fill="#fff"/><circle cx="15.5" cy="15.5" r="1.6" fill="#fff"/></svg>';
+const read=function(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v===null||v===undefined?d:v;}catch(e){return d;}};
+const write=function(k,v){localStorage.setItem(k,JSON.stringify(v));};
+const users=function(){return read(USERS,[]);};
+const me=function(){var id=localStorage.getItem(CUR);return users().find(function(u){return u.id===id;});};
+const bal=function(){var m=me();return m?m.balance:0;};
+function setBal(v){var u=users(),m=u.find(function(x){return x.id===localStorage.getItem(CUR);});if(!m)return;m.balance=Math.max(0,v);write(USERS,u);}
+function addToUser(id,amt){var u=users(),m=u.find(function(x){return x.id===id;});if(!m)return;m.balance=Math.max(0,m.balance+amt);write(USERS,u);}
+var tT;
+function toast(m){toastEl.textContent=m;toastEl.classList.remove('hidden');clearTimeout(tT);tT=setTimeout(function(){toastEl.classList.add('hidden');},2400);}
+function openModal(h){modalEl.innerHTML=h;modalEl.classList.remove('hidden');}
+function closeModal(){modalEl.classList.add('hidden');modalEl.innerHTML='';}
+modalEl.onclick=function(e){if(e.target===modalEl)closeModal();};
+function addTx(type,amount,note,status,uid){var t=read(TX,[]);t.unshift({type:type,amount:amount,note:note,status:status||'Success',time:Date.now()+Math.random()*999,uid:uid||localStorage.getItem(CUR)});write(TX,t.slice(0,300));}
+function addNote(uid,t,d){var n=read(NOTES,[]);n.unshift({uid:uid,t:t,d:d,time:Date.now(),read:false});write(NOTES,n.slice(0,150));}
+function unread(){var id=localStorage.getItem(CUR);return read(NOTES,[]).filter(function(n){return n.uid===id&&!n.read;}).length;}
+function pushRecent(id){var r=read(RECENT,[]).filter(function(x){return x!==id;});r.unshift(id);write(RECENT,r.slice(0,6));}
+function payCommission(uid,amount){var rates=[0.005,0.002,0.001];var u=users().find(function(x){return x.id===uid;}),cur=u&&u.ref;
+for(var i=0;i<3&&cur;i++){var p=users().find(function(x){return x.id===cur;});if(!p)break;var c=amount*rates[i];
+if(c>0){addToUser(p.id,c);addTx('Commission',c,'Referral L'+(i+1),'Success',p.id);addNote(p.id,'Commission ₹'+c.toFixed(2),'Level '+(i+1));}cur=p.ref;}}
+var CATS=[["lobby","Lobby","🏠"],["mini","Mini game","🎮"],["slots","Slots","🎰"],["card","Card","🃏"],["fishing","Fishing","🎣"],["crash","Crash","🚀"],["lottery","Lottery","🎟️"],["sports","Sports","⚽"]];
+var activeCat="lobby",carT,gameT,aviT,search="";
+function tile(g){return '<button class="tile" data-id="'+g.id+'" style="background:'+g.gradient+'"><span class="prov">'+g.provider+'</span><span class="tname">'+g.name+'</span><span class="strip">'+g.name+'</span></button>';}
+function setNav(a){nav.classList.toggle('hidden',!a);pill.classList.toggle('hidden',!a);nav.querySelectorAll('[data-k]').forEach(function(b){b.classList.toggle('on',b.dataset.k===a);});}
+function doLogin(mobile,pass,code){var u=users(),m=u.find(function(x){return x.mobile===mobile;});
+if(!m){var parent=code?u.find(function(x){return x.code===code;}):null;m={id:'u'+Date.now(),mobile:mobile,pass:pass,balance:1000,code:'IC'+Math.floor(1000+Math.random()*8999),ref:parent?parent.id:null};u.push(m);write(USERS,u);}
+localStorage.setItem(CUR,m.id);location.hash='#/home';}
+function head(t){return '<div class="phd"><button id="bk">‹</button><h2>'+t+'</h2></div>';}
+function backWire(h){document.getElementById('bk').onclick=function(){location.hash=h||'#/home';};}
+function betBar(s){return '<div class="chips" id="chips">'+[10,100,1000,10000].map(function(v){return '<button class="'+(v===s.bet?'on':'')+'" data-b="'+v+'">₹'+v+'</button>';}).join('')+'</div><div style="display:flex;gap:10px;margin:0 14px;font-size:13px"><span style="flex:1">Bet ₹<b id="bt">'+s.bet+'</b></span><span>Balance ₹<b id="gb">'+bal().toFixed(2)+'</b></span></div>';}
+function wireBet(s){document.getElementById('chips').onclick=function(e){var b=e.target.closest('button');if(!b||s.busy)return;s.bet=Number(b.dataset.b);document.querySelectorAll('#chips button').forEach(function(x){x.classList.toggle('on',x===b);});document.getElementById('bt').textContent=s.bet;};}
+function take(s){if(bal()<s.bet){toast('Balance kam hai — deposit karo');return false;}setBal(bal()-s.bet);document.getElementById('gb').textContent=bal().toFixed(2);return true;}
+function give(w){setBal(bal()+w);document.getElementById('gb').textContent=bal().toFixed(2);}
+function loginPage(){setNav(null);var mode='phone';
+view.innerHTML='<div class="top">'+DICE+'<h1>INDIA CLUB</h1><p>The most popular online gaming platform</p></div><div class="card"><div class="tabs"><button class="on" data-t="phone">Phone</button><button data-t="email">Email</button></div><div id="fld"></div><div class="field"><input id="pw" type="password" placeholder="Enter password"></div><div class="row"><span></span><span><a href="#/forgot" style="color:#777;text-decoration:none">Forgot password?</a></span></div><button class="btn" id="doLogin">Login</button><button class="btn ghost" id="demo">Demo Login</button><div class="center">No account? <a href="#/register">Register now</a></div></div><div class="appdl" id="dl2">💾 Website file save karo</div>';
+var fld=function(){document.getElementById('fld').innerHTML=mode==='phone'?'<div class="field"><span class="pre">+91</span><input id="ph" inputmode="numeric" maxlength="10" placeholder="Mobile number"></div>':'<div class="field"><input id="ph" type="email" placeholder="Email"></div>';};
+fld();
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){mode=b.dataset.t;document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b);});fld();};});
+var go=function(v,pw){var ok=mode==='phone'?/^\d{10}$/.test(v):/^.+@.+\..+$/.test(v);if(!ok)return toast('Sahi number daalo');if(pw.length<6)return toast('Password 6+ characters');doLogin(v,pw);};
+document.getElementById('doLogin').onclick=function(){go(document.getElementById('ph').value.trim(),document.getElementById('pw').value);};
+document.getElementById('demo').onclick=function(){doLogin('9876543210','demo123');};
+document.getElementById('dl2').onclick=download;}
+function registerPage(){setNav(null);
+view.innerHTML='<div class="top">'+DICE+'<h1>INDIA CLUB</h1><p>Create account</p></div><div class="card"><div class="field"><span class="pre">+91</span><input id="ph" inputmode="numeric" maxlength="10" placeholder="Mobile"></div><div class="field"><input id="pw" type="password" placeholder="Password 6+"></div><div class="field"><input id="inv" placeholder="Invite code"></div><button class="btn" id="reg">Create Account</button><div class="center">Already? <a href="#/login">Login</a></div></div>';
+document.getElementById('reg').onclick=function(){var ph=document.getElementById('ph').value.trim(),pw=document.getElementById('pw').value;
+if(!/^\d{10}$/.test(ph))return toast('10 digit number');if(pw.length<6)return toast('6+ characters');doLogin(ph,pw,document.getElementById('inv').value.trim());};}
+function forgotPage(){setNav(null);
+view.innerHTML='<div class="top">'+DICE+'<h1>Reset Password</h1></div><div class="card"><div class="field"><span class="pre">+91</span><input id="ph" inputmode="numeric" maxlength="10" placeholder="Mobile"></div><div class="field"><input id="pw" type="password" placeholder="Naya password"></div><button class="btn" id="sv">Reset</button><div class="center"><a href="#/login">← Login</a></div></div>';
+document.getElementById('sv').onclick=function(){var ph=document.getElementById('ph').value.trim(),pw=document.getElementById('pw').value,u=users(),m=u.find(function(x){return x.mobile===ph;});
+if(!m)return toast('Number registered nahi');if(pw.length<6)return toast('6+ characters');m.pass=pw;write(USERS,u);toast('Badal gaya');location.hash='#/login';};}
+var BANNERS=[['🎁','Welcome Bonus ₹500','Pehli deposit pe credit','#ff5252','#ff8a5c'],['💰','Daily 5% Bonus','Har deposit pe extra','#f5a623','#ff6b6b'],['🤝','Invite &amp; Earn ₹100','Dost bulao','#7c3aed','#ec4899'],['🚀','Win Go Jackpot','Har 1 minute result','#0ea5e9','#6366f1']];
+function homePage(){setNav('home');
+var rec=['Golden Empire','Fortune Gems 500','Aviator','Super Ace Deluxe','Jackpot Fishing','Money Coming'].map(function(n){return games.find(function(g){return g.name===n;});}).filter(Boolean);
+var recent=read(RECENT,[]).map(function(id){return games.find(function(g){return g.id===id;});}).filter(Boolean);
+var un=unread();
+view.innerHTML='<div class="hd">'+DICE+'<h2>INDIA CLUB</h2><button class="icobtn" id="dl">💾</button></div>'+
+'<div class="marq"><span>🔊</span><div class="txt"><span>'+(localStorage.getItem(NOTICE)||'Welcome to INDIA CLUB · Daily bonus 5% · Withdrawal 10 AM – 8 PM')+'</span></div><span class="dotred" id="bell">✉️'+(un?'<span class="badge">'+un+'</span>':'')+'</span></div>'+
+'<div class="car" id="car">'+BANNERS.map(function(b,i){return '<div class="slide '+(i===0?'on':'')+'" style="background:linear-gradient(135deg,'+b[3]+','+b[4]+')"><span class="em">'+b[0]+'</span><b>'+b[1]+'</b><small>'+b[2]+'</small></div>';}).join('')+'<div class="dots" id="dots">'+BANNERS.map(function(_,i){return '<i class="'+(i===0?'on':'')+'"></i>';}).join('')+'</div></div>'+
+'<div class="wal"><span>🪙</span><div class="grow"><div class="lbl">Wallet Balance</div><div class="amt" id="bal">₹'+bal().toFixed(2)+'</div></div><button class="mini orange" id="wd">↑ Withdraw</button><button class="mini redb" id="dp">↓ Deposit</button></div>'+
+'<div class="promos"><div class="promo p1" id="wheel">🎡 Wheel of fortune</div><div class="promo p2" id="vip">👑 VIP</div></div>'+
+'<div class="search">🔍<input id="q" placeholder="Game search" value="'+search+'"></div>'+
+'<div class="tabsrow" id="tabs">'+CATS.map(function(c){return '<button class="cat '+(c[0]===activeCat?'on':'')+'" data-cat="'+c[0]+'">'+c[2]+' '+c[1]+'</button>';}).join('')+'</div>'+
+(recent.length&&!search?'<div class="sechead"><h3>🕘 Recently Played</h3></div><div class="rec" id="rec2">'+recent.map(tile).join('')+'</div>':'')+
+'<div class="sechead"><h3>⭐ Recommended</h3><button id="rl">‹</button><button id="rr">›</button></div><div class="rec" id="rec">'+rec.map(tile).join('')+'</div><div class="grid" id="grid"></div>';
+var paint=function(){var list=games.filter(function(g){return g.category===activeCat&&(!search||g.name.toLowerCase().indexOf(search.toLowerCase())>-1);});
+document.getElementById('grid').innerHTML=list.length?list.map(tile).join(''):'<div class="empty" style="grid-column:1/-1"><span class="e">🔍</span>Kuch nahi mila</div>';};
+paint();
+document.getElementById('q').oninput=function(e){search=e.target.value;paint();};
+document.querySelectorAll('#tabs .cat').forEach(function(b){b.onclick=function(){activeCat=b.dataset.cat;document.querySelectorAll('#tabs .cat').forEach(function(x){x.classList.toggle('on',x===b);});paint();};});
+var onTile=function(e){var t=e.target.closest('.tile');if(t)openGame(t.dataset.id);};
+document.getElementById('grid').onclick=onTile;document.getElementById('rec').onclick=onTile;
+var r2=document.getElementById('rec2');if(r2)r2.onclick=onTile;
+var rb=document.getElementById('rec');
+document.getElementById('rl').onclick=function(){rb.scrollBy({left:-160,behavior:'smooth'});};
+document.getElementById('rr').onclick=function(){rb.scrollBy({left:160,behavior:'smooth'});};
+document.getElementById('dp').onclick=function(){location.hash='#/deposit';};
+document.getElementById('wd').onclick=function(){location.hash='#/withdraw';};
+document.getElementById('dl').onclick=download;
+document.getElementById('bell').onclick=function(){location.hash='#/notifications';};
+document.getElementById('wheel').onclick=function(){location.hash='#/wheel';};
+document.getElementById('vip').onclick=function(){location.hash='#/vip';};
+clearInterval(carT);var idx=0;
+carT=setInterval(function(){var s=document.querySelectorAll('#car .slide'),d=document.querySelectorAll('#dots i');
+if(!s.length)return clearInterval(carT);s[idx].classList.remove('on');d[idx].classList.remove('on');idx=(idx+1)%s.length;s[idx].classList.add('on');d[idx].classList.add('on');},4000);}
+function openGame(id){var g=games.find(function(x){return x.id===id;});if(!g)return;pushRecent(id);
+if(g.category==='crash')return location.hash='#/crash/'+id;
+if(g.name==='K3')return location.hash='#/k3';
+if(g.name==='5D')return location.hash='#/5d';
+if(g.name==='TRX')return location.hash='#/trx';
+if(g.category==='lottery')return location.hash='#/game/'+id;
+if(g.category==='slots')return location.hash='#/slots/'+id;
+if(g.category==='fishing')return location.hash='#/fish/'+id;
+if(g.category==='sports')return location.hash='#/sport/'+id;
+if(g.category==='card')return location.hash='#/card/'+id;
+if(g.name==='Mines')return location.hash='#/mines/'+id;
+if(g.name==='Plinko')return location.hash='#/plinko/'+id;
+return location.hash='#/quick/'+id;}
+function slotPage(id){var g=games.find(function(x){return x.id===id;})||{name:'Slots'};setNav('home');
+var SYM=['🍒','🍋','🔔','⭐','7️⃣','💎'],PAY={'🍒':3,'🍋':4,'🔔':6,'⭐':10,'7️⃣':20,'💎':40},s={bet:10,busy:false};
+view.innerHTML=head(g.name)+'<div class="reels" id="reels"><div>🍒</div><div>🍋</div><div>🔔</div></div><div style="text-align:center;font-size:12px;color:#888" id="st">3 same = 3x–40x</div>'+betBar(s)+'<div style="margin:12px 14px"><button class="btn" id="go">Spin</button></div><div class="hist" id="hist"><div style="color:#999">Koi result nahi</div></div>';
+backWire();wireBet(s);
+document.getElementById('go').onclick=function(){if(s.busy||!take(s))return;s.busy=true;
+addTx('Bet',-s.bet,g.name);payCommission(localStorage.getItem(CUR),s.bet);
+var n=0,iv=setInterval(function(){document.querySelectorAll('#reels div').forEach(function(d){d.textContent=SYM[Math.floor(Math.random()*6)];});
+if(++n>10){clearInterval(iv);var r=[0,1,2].map(function(){return SYM[Math.floor(Math.random()*6)];});
+document.querySelectorAll('#reels div').forEach(function(d,i){d.textContent=r[i];});
+var win=0;
+if(r[0]===r[1]&&r[1]===r[2])win=s.bet*PAY[r[0]];else if(r[0]===r[1]||r[1]===r[2]||r[0]===r[2])win=s.bet*1.5;
+if(win>0){give(win);addTx('Win',win,g.name);document.getElementById('st').textContent='🎉 ₹'+win.toFixed(0);toast('Win ₹'+win.toFixed(0));}
+else{addTx('Loss',0,g.name);document.getElementById('st').textContent='Koi match nahi';}
+var h=document.getElementById('hist');if(h.querySelector('div[style]'))h.innerHTML='';
+h.insertAdjacentHTML('afterbegin','<div><span>'+new Date().toLocaleTimeString()+'</span><span>'+r.join(' ')+'</span></div>');s.busy=false;}},70);};}
+function fishPage(id){var g=games.find(function(x){return x.id===id;})||{name:'Fishing'};setNav('home');
+var s={bet:10,busy:false};
+view.innerHTML=head(g.name)+'<div class="pool" id="pool"></div><div style="text-align:center;font-size:12px;color:#888">Fish pe tap karo</div>'+betBar(s)+'<div style="height:12px"></div>';
+backWire();wireBet(s);
+var spawn=function(){var p=document.getElementById('pool');if(!p)return;
+var f=document.createElement('div');f.className='fish';f.dataset.m=(1+Math.random()*9).toFixed(1);f.textContent=Math.random()>.5?'🐟':'🐠';
+f.style.left=(10+Math.random()*80)+'%';f.style.top=(10+Math.random()*70)+'%';
+f.onclick=function(){if(!take(s))return;addTx('Bet',-s.bet,g.name);payCommission(localStorage.getItem(CUR),s.bet);
+if(Math.random()<0.55){var w=s.bet*Number(f.dataset.m);give(w);addTx('Win',w,g.name);toast('🎣 ₹'+w.toFixed(0));f.remove();}
+else{addTx('Loss',0,g.name);f.textContent='💨';setTimeout(function(){f.remove();},300);}};
+p.appendChild(f);setTimeout(function(){f.remove();},7000);};
+for(var i=0;i<6;i++)setTimeout(spawn,i*250);
+clearInterval(gameT);gameT=setInterval(spawn,1800);}
+function sportPage(id){var g=games.find(function(x){return x.id===id;})||{name:'Sports'};setNav('home');
+var T=[['India','Australia'],['Mumbai','Chennai'],['England','Pakistan'],['Brazil','Argentina']];
+view.innerHTML=head(g.name)+'<div class="item"><div class="grow">Live markets</div><b style="color:#12b76a">● LIVE</b></div>'+
+T.map(function(t,i){return '<div class="match"><div style="color:#888;font-size:11px">'+g.name+' · Match '+(i+1)+'</div><div class="teams"><button data-m="'+i+'" data-p="0">'+t[0]+' 1.90</button><button data-m="'+i+'" data-p="1">'+t[1]+' 1.90</button></div></div>';}).join('')+'<div style="height:12px"></div>';
+backWire();
+document.querySelectorAll('.teams button').forEach(function(b){b.onclick=function(){var bet=100;if(bal()<bet)return toast('₹100 chahiye');
+setBal(bal()-bet);addTx('Bet',-bet,g.name+' · '+T[b.dataset.m][b.dataset.p]);payCommission(localStorage.getItem(CUR),bet);toast('₹100 laga');
+setTimeout(function(){if(Math.random()<0.5){give(190);addTx('Win',190,g.name);toast('🏆 ₹190');}else{addTx('Loss',0,g.name);toast('Haar');}},3000);};});}
+function cardPage(id){var g=games.find(function(x){return x.id===id;})||{name:'Card'};setNav('home');
+var s={bet:10,busy:false};
+view.innerHTML=head(g.name)+'<div class="cards2"><div id="c1">?</div><div id="c2">?</div></div><div style="text-align:center;font-size:12px;color:#888" id="st">Dragon ya Tiger</div><div class="circ"><button class="r" data-c="D">Dragon 2x</button><button class="v" data-c="T">Tie 8x</button><button class="g" data-c="T2">Tiger 2x</button></div>'+betBar(s)+'<div class="hist" id="hist"><div style="color:#999">Koi result nahi</div></div>';
+backWire();wireBet(s);
+document.querySelectorAll('.circ button').forEach(function(b){b.onclick=function(){if(s.busy||!take(s))return;s.busy=true;
+var pick=b.dataset.c;addTx('Bet',-s.bet,g.name);payCommission(localStorage.getItem(CUR),s.bet);
+var d=1+Math.floor(Math.random()*13),t=1+Math.floor(Math.random()*13);
+document.getElementById('c1').textContent=d;document.getElementById('c2').textContent=t;
+var win=0;
+if(d===t)win=pick==='T'?s.bet*8:0;else if(pick==='D'&&d>t)win=s.bet*2;else if(pick==='T2'&&t>d)win=s.bet*2;
+if(win>0){give(win);addTx('Win',win,g.name);toast('🏆 ₹'+win.toFixed(0));}else addTx('Loss',0,g.name);
+document.getElementById('st').textContent='Dragon '+d+' vs Tiger '+t;
+setTimeout(function(){s.busy=false;},400);};});}
+function minesPage(id){var g=games.find(function(x){return x.id===id;})||{name:'Mines'};setNav('home');
+var s={bet:10,busy:false},bombs=[],opened=0,mult=1,active=false;
+view.innerHTML=head(g.name)+'<div style="text-align:center;font-size:12px;color:#888" id="st">Tile kholo — bomb se bacho</div><div class="mines" id="grid"></div>'+betBar(s)+'<div style="margin:12px 14px"><button class="btn" id="cash">Cash Out</button></div>';
+backWire();wireBet(s);
+var build=function(){bombs=[];opened=0;mult=1;active=false;
+while(bombs.length<3){var n=Math.floor(Math.random()*25);if(bombs.indexOf(n)<0)bombs.push(n);}
+document.getElementById('grid').innerHTML=Array.from({length:25},function(_,i){return '<button data-i="'+i+'"></button>';}).join('');
+document.querySelectorAll('#grid button').forEach(function(b){b.onclick=function(){
+if(!active||b.disabled)return;b.disabled=true;var i=Number(b.dataset.i);
+if(bombs.indexOf(i)>-1){b.textContent='💥';b.classList.add('bomb');
+document.querySelectorAll('#grid button').forEach(function(x,j){if(bombs.indexOf(j)>-1)x.textContent='💣';});
+addTx('Loss',0,g.name);document.getElementById('st').textContent='💥 Bomb';active=false;}
+else{b.textContent='💎';b.classList.add('safe');opened++;mult=Number((1+opened*0.35).toFixed(2));document.getElementById('st').textContent=mult+'x — cash out karo';}};});};
+build();
+document.getElementById('grid').addEventListener('click',function(){
+if(!active&&!s.busy){if(!take(s))return;s.busy=true;active=true;addTx('Bet',-s.bet,g.name);payCommission(localStorage.getItem(CUR),s.bet);document.getElementById('st').textContent='Tile kholo…';}},true);
+document.getElementById('cash').onclick=function(){if(!active)return;var w=s.bet*mult;give(w);addTx('Win',w,g.name);toast('₹'+w.toFixed(0));s.busy=false;build();};}
+function plinkoPage(id){var g=games.find(function(x){return x.id===id;})||{name:'Plinko'};setNav('home');
+var s={bet:10,busy:false},M=[5,3,2,1,0.5,1,2,3,5];
+view.innerHTML=head(g.name)+'<div class="plink"><div class="ball" id="ball"></div><div class="slots">'+M.map(function(m){return '<span>'+m+'x</span>';}).join('')+'</div></div><div style="text-align:center;font-size:12px;color:#888" id="st">Ball drop karo</div>'+betBar(s)+'<div style="margin:12px 14px"><button class="btn" id="go">Drop</button></div>';
+backWire();wireBet(s);
+document.getElementById('go').onclick=function(){if(s.busy||!take(s))return;s.busy=true;addTx('Bet',-s.bet,g.name);payCommission(localStorage.getItem(CUR),s.bet);
+var idx=Math.floor(Math.random()*9),ball=document.getElementById('ball');
+ball.style.left=(6+idx*10.5)+'%';ball.style.top='78%';
+setTimeout(function(){var m=M[idx],win=s.bet*m;
+if(m>=1){give(win);addTx('Win',win,g.name);toast('₹'+win.toFixed(0));}else addTx('Loss',0,g.name);
+document.getElementById('st').textContent=m+'x';ball.style.left='50%';ball.style.top='6px';s.busy=false;},520);};}
+function quickPage(id){var g=games.find(function(x){return x.id===id;})||{name:'Game'};setNav('home');
+var s={bet:10,busy:false},isCoin=/Coin/i.test(g.name),isLimbo=/Limbo|Tower|Hilo/i.test(g.name);
+view.innerHTML=head(g.name)+'<div class="big" id="out">'+(isCoin?'🪙':'?')+'</div><div style="text-align:center;font-size:12px;color:#888" id="st">'+(isCoin?'Heads ya Tails':isLimbo?'Target chuno':'Roll karo')+'</div>'+
+'<div class="circ">'+(isCoin?'<button class="g" data-c="H">Heads 2x</button><button class="r" data-c="T">Tails 2x</button>':isLimbo?'<button class="g" data-c="2">2x</button><button class="v" data-c="5">5x</button>':'<button class="g" data-c="over">Over 50</button><button class="r" data-c="under">Under 50</button>')+'</div>'+betBar(s)+'<div class="hist" id="hist"><div style="color:#999">Koi result nahi</div></div>';
+backWire();wireBet(s);
+document.querySelectorAll('.circ button').forEach(function(b){b.onclick=function(){if(s.busy||!take(s))return;s.busy=true;
+var pick=b.dataset.c;addTx('Bet',-s.bet,g.name);payCommission(localStorage.getItem(CUR),s.bet);
+var win=0,txt='';
+if(isCoin){var r=Math.random()<.5?'H':'T';txt=r==='H'?'Heads':'Tails';if(r===pick)win=s.bet*2;}
+else if(isLimbo){var r2=1+Math.random()*6;txt=r2.toFixed(2)+'x';if(r2>=Number(pick))win=s.bet*Number(pick);}
+else{var r3=1+Math.floor(Math.random()*100);txt=r3;if(pick==='over'&&r3>50)win=s.bet*2;if(pick==='under'&&r3<50)win=s.bet*2;}
+document.getElementById('out').textContent=txt;document.getElementById('st').textContent=txt+(win?' — jeet':' — haar');
+if(win>0){give(win);addTx('Win',win,g.name);toast('🏆 ₹'+win.toFixed(0));}else addTx('Loss',0,g.name);
+var h=document.getElementById('hist');if(h.querySelector('div[style]'))h.innerHTML='';
+h.insertAdjacentHTML('afterbegin','<div><span>'+new Date().toLocaleTimeString()+'</span><span>'+txt+'</span></div>');setTimeout(function(){s.busy=false;},350);};});}
+var MULT={'Green':2,'Red':2,'Violet':4.5,'Big':2,'Small':2};
+for(var n=0;n<10;n++)MULT['n'+n]=9;
+function gamePage(id){var g=games.find(function(x){return x.id===id;})||{name:'Game'};setNav('home');
+var dur=/10Min/.test(g.name)?120:(/5Min/.test(g.name)?90:45),left=dur,bet=10,period=20261219000,mine=[],trend=[];
+view.innerHTML=head(g.name)+'<div style="text-align:center;font-size:12px;color:#888">Period <b id="per">'+period+'</b></div><div class="ring" id="ring">'+dur+'</div>'+
+'<div class="circ"><button class="g" data-c="Green">Green 2x</button><button class="v" data-c="Violet">Violet 4.5x</button><button class="r" data-c="Red">Red 2x</button></div>'+
+'<div class="circ"><button class="g" data-c="Big" style="width:100px;border-radius:20px;height:40px">Big 2x</button><button class="r" data-c="Small" style="width:100px;border-radius:20px;height:40px">Small 2x</button></div>'+
+'<div class="nums" id="nums">'+[0,1,2,3,4,5,6,7,8,9].map(function(n){return '<button data-c="n'+n+'">'+n+'</button>';}).join('')+'</div>'+
+'<div class="trend" id="trend"></div><div class="chips" id="chips">'+[10,100,1000,10000].map(function(v){return '<button class="'+(v===10?'on':'')+'" data-b="'+v+'">₹'+v+'</button>';}).join('')+'</div>'+
+'<div style="display:flex;gap:10px;margin:0 14px;font-size:13px"><span style="flex:1">Bet ₹<b id="bt">10</b></span><span>Balance ₹<b id="gb">'+bal().toFixed(2)+'</b></span></div><div class="hist" id="hist" style="margin-top:10px"><div style="color:#999">Koi result nahi</div></div>';
+backWire();
+document.getElementById('chips').onclick=function(e){var b=e.target.closest('button');if(!b)return;bet=Number(b.dataset.b);
+document.querySelectorAll('#chips button').forEach(function(x){x.classList.toggle('on',x===b);});document.getElementById('bt').textContent=bet;};
+var place=function(c){if(bal()<bet)return toast('Balance kam hai');
+setBal(bal()-bet);document.getElementById('gb').textContent=bal().toFixed(2);
+mine.push({period:period,color:c,amount:bet});addTx('Bet',-bet,g.name+' · '+c);payCommission(localStorage.getItem(CUR),bet);toast('₹'+bet+' on '+c);};
+document.querySelectorAll('.circ button').forEach(function(b){b.onclick=function(){place(b.dataset.c);};});
+document.getElementById('nums').onclick=function(e){var b=e.target.closest('button');if(b)place(b.dataset.c);};
+clearInterval(gameT);
+gameT=setInterval(function(){left--;var r=document.getElementById('ring');if(!r)return clearInterval(gameT);r.textContent=left;
+if(left<=0){var forced=localStorage.getItem(NEXT);if(forced)localStorage.removeItem(NEXT);
+var res=forced||(Math.random()<0.45?'Green':(Math.random()<0.82?'Red':'Violet')),num=Math.floor(Math.random()*10);
+var col=res==='Green'?'#12b76a':res==='Red'?'#ff5252':'#7c3aed';
+var h=document.getElementById('hist');if(h.querySelector('div[style]'))h.innerHTML='';
+h.insertAdjacentHTML('afterbegin','<div><span>#'+period+'</span><span style="font-weight:800;color:'+col+'">'+num+' '+res+'</span></div>');
+trend.unshift({num:num,col:col});if(trend.length>12)trend.pop();
+document.getElementById('trend').innerHTML=trend.map(function(t){return '<i style="background:'+t.col+'">'+t.num+'</i>';}).join('');
+mine.filter(function(x){return x.period===period;}).forEach(function(x){var c=x.color,win=0;
+if(c===res)win=x.amount*(MULT[c]||2);
+else if(c.indexOf('n')===0){var nn=Number(c.slice(1));if(nn===num)win=x.amount*9;else if((num===0||num===5)&&res==='Violet')win=x.amount*9;}
+else if(c==='Big'&&num>=5)win=x.amount*2;else if(c==='Small'&&num<5)win=x.amount*2;
+if(win>0){setBal(bal()+win);addTx('Win',win,g.name+' · '+num+' '+res);toast('🏆 ₹'+win.toFixed(0));}else addTx('Loss',0,g.name+' · '+num+' '+res);});
+document.getElementById('gb').textContent=bal().toFixed(2);period++;left=dur;document.getElementById('per').textContent=period;mine=[];}},1000);}
+function crashPage(id){var g=games.find(function(x){return x.id===id;})||{name:'Aviator'};setNav('home');
+var mult=1,crashAt=2,bet=10,running=false,cashed=false,betAmt=0;
+view.innerHTML=head(g.name)+'<div class="avi" id="avi"><span class="plane" id="plane">✈️</span><div class="mx" id="mx">1.00x</div></div><div style="text-align:center;font-size:12px;color:#888" id="st">Start karo</div>'+
+'<div class="chips" id="chips">'+[10,100,1000].map(function(v){return '<button class="'+(v===10?'on':'')+'" data-b="'+v+'">₹'+v+'</button>';}).join('')+'</div>'+
+'<div style="display:flex;gap:10px;margin:0 14px;font-size:13px"><span style="flex:1">Bet ₹<b id="bt">10</b></span><span>Balance ₹<b id="gb">'+bal().toFixed(2)+'</b></span></div><div style="margin:12px 14px"><button class="btn" id="go">Start / Cash Out</button></div>';
+backWire();
+document.getElementById('chips').onclick=function(e){var b=e.target.closest('button');if(!b||running)return;bet=Number(b.dataset.b);
+document.querySelectorAll('#chips button').forEach(function(x){x.classList.toggle('on',x===b);});document.getElementById('bt').textContent=bet;};
+var end=function(crashed){clearInterval(aviT);running=false;var avi=document.getElementById('avi');
+if(crashed){avi.classList.add('crash');document.getElementById('st').textContent='💥 Crash '+mult.toFixed(2)+'x';
+if(!cashed){addTx('Loss',0,g.name);toast('Crash');}}
+else{document.getElementById('st').textContent='Cash out '+mult.toFixed(2)+'x';setBal(bal()+betAmt*mult);addTx('Win',betAmt*mult,g.name);toast('🏆 ₹'+(betAmt*mult).toFixed(0));}
+document.getElementById('gb').textContent=bal().toFixed(2);
+setTimeout(function(){avi.classList.remove('crash');mult=1;document.getElementById('mx').textContent='1.00x';},1600);};
+document.getElementById('go').onclick=function(){
+if(!running){if(bal()<bet)return toast('Balance kam hai');
+setBal(bal()-bet);document.getElementById('gb').textContent=bal().toFixed(2);
+betAmt=bet;cashed=false;running=true;mult=1;crashAt=1.3+Math.random()*4.5;
+addTx('Bet',-bet,g.name);payCommission(localStorage.getItem(CUR),bet);
+document.getElementById('st').textContent='Udd raha hai…';clearInterval(aviT);
+aviT=setInterval(function(){mult+=mult*0.02+0.01;var mx=document.getElementById('mx');if(!mx)return clearInterval(aviT);
+mx.textContent=mult.toFixed(2)+'x';var p=document.getElementById('plane');
+p.style.bottom=Math.min(140,mult*20)+'px';p.style.left=Math.min(320,mult*38)+'px';
+if(mult>=crashAt)end(true);},120);}
+else if(!cashed){cashed=true;end(false);}};
+clearInterval(aviT);}
+function k3Page(){setNav('home');var left=45,bet=10,mine=[],period=20261219000;
+view.innerHTML=head('K3')+'<div style="text-align:center;font-size:12px;color:#888">Period <b id="per">'+period+'</b></div><div class="ring" id="ring">'+left+'</div><div class="dicebox" id="dice"><div>?</div><div>?</div><div>?</div></div>'+
+'<div class="item"><div class="grow">Big 2x</div><button class="mini redb kb" data-c="Big">Bet</button></div><div class="item"><div class="grow">Small 2x</div><button class="mini redb kb" data-c="Small">Bet</button></div><div class="item"><div class="grow">Triple 30x</div><button class="mini redb kb" data-c="Triple">Bet</button></div>'+
+'<div class="chips" id="chips">'+[10,100,1000].map(function(v){return '<button class="'+(v===10?'on':'')+'" data-b="'+v+'">₹'+v+'</button>';}).join('')+'</div>'+
+'<div style="display:flex;gap:10px;margin:0 14px;font-size:13px"><span style="flex:1">Bet ₹<b id="bt">10</b></span><span>Balance ₹<b id="gb">'+bal().toFixed(2)+'</b></span></div><div class="hist" id="hist" style="margin-top:10px"><div style="color:#999">Koi result nahi</div></div>';
+backWire();
+document.getElementById('chips').onclick=function(e){var b=e.target.closest('button');if(!b)return;bet=Number(b.dataset.b);
+document.querySelectorAll('#chips button').forEach(function(x){x.classList.toggle('on',x===b);});document.getElementById('bt').textContent=bet;};
+document.querySelectorAll('.kb').forEach(function(b){b.onclick=function(){if(bal()<bet)return toast('Balance kam hai');
+setBal(bal()-bet);document.getElementById('gb').textContent=bal().toFixed(2);mine.push({period:period,color:b.dataset.c,amount:bet});
+addTx('Bet',-bet,'K3 · '+b.dataset.c);payCommission(localStorage.getItem(CUR),bet);toast('₹'+bet);};});
+clearInterval(gameT);
+gameT=setInterval(function(){left--;var r=document.getElementById('ring');if(!r)return clearInterval(gameT);r.textContent=left;
+if(left<=0){var d=[1,2,3].map(function(){return 1+Math.floor(Math.random()*6);}),sum=d[0]+d[1]+d[2],triple=d[0]===d[1]&&d[1]===d[2],res=triple?'Triple':(sum>=11?'Big':'Small');
+document.getElementById('dice').innerHTML=d.map(function(x){return '<div>'+x+'</div>';}).join('');
+var h=document.getElementById('hist');if(h.querySelector('div[style]'))h.innerHTML='';
+h.insertAdjacentHTML('afterbegin','<div><span>#'+period+'</span><span>'+d.join('-')+' '+res+'</span></div>');
+mine.filter(function(x){return x.period===period;}).forEach(function(x){var win=x.color===res?x.amount*(res==='Triple'?30:2):0;
+if(win>0){setBal(bal()+win);addTx('Win',win,'K3');toast('🏆 ₹'+win);}else addTx('Loss',0,'K3');});
+document.getElementById('gb').textContent=bal().toFixed(2);period++;left=45;document.getElementById('per').textContent=period;mine=[];}},1000);}
+function fiveDPage(){setNav('home');var left=60,bet=10,mine=[],period=20261219000;
+view.innerHTML=head('5D')+'<div style="text-align:center;font-size:12px;color:#888">Period <b id="per">'+period+'</b></div><div class="ring" id="ring">'+left+'</div><div class="digits" id="digits"><div>?</div><div>?</div><div>?</div><div>?</div><div>?</div></div>'+
+'<div class="item"><div class="grow">Sum Big 2x</div><button class="mini redb kb" data-c="Big">Bet</button></div><div class="item"><div class="grow">Sum Small 2x</div><button class="mini redb kb" data-c="Small">Bet</button></div>'+
+'<div class="chips" id="chips">'+[10,100,1000].map(function(v){return '<button class="'+(v===10?'on':'')+'" data-b="'+v+'">₹'+v+'</button>';}).join('')+'</div>'+
+'<div style="display:flex;gap:10px;margin:0 14px;font-size:13px"><span style="flex:1">Bet ₹<b id="bt">10</b></span><span>Balance ₹<b id="gb">'+bal().toFixed(2)+'</b></span></div><div class="hist" id="hist" style="margin-top:10px"><div style="color:#999">Koi result nahi</div></div>';
+backWire();
+document.getElementById('chips').onclick=function(e){var b=e.target.closest('button');if(!b)return;bet=Number(b.dataset.b);
+document.querySelectorAll('#chips button').forEach(function(x){x.classList.toggle('on',x===b);});document.getElementById('bt').textContent=bet;};
+document.querySelectorAll('.kb').forEach(function(b){b.onclick=function(){if(bal()<bet)return toast('Balance kam hai');
+setBal(bal()-bet);document.getElementById('gb').textContent=bal().toFixed(2);mine.push({period:period,color:b.dataset.c,amount:bet});
+addTx('Bet',-bet,'5D');payCommission(localStorage.getItem(CUR),bet);toast('₹'+bet);};});
+clearInterval(gameT);
+gameT=setInterval(function(){left--;var r=document.getElementById('ring');if(!r)return clearInterval(gameT);r.textContent=left;
+if(left<=0){var d=[0,0,0,0,0].map(function(){return Math.floor(Math.random()*10);}),sum=d.reduce(function(a,b){return a+b;},0),res=sum>=23?'Big':'Small';
+document.getElementById('digits').innerHTML=d.map(function(x){return '<div>'+x+'</div>';}).join('');
+var h=document.getElementById('hist');if(h.querySelector('div[style]'))h.innerHTML='';
+h.insertAdjacentHTML('afterbegin','<div><span>#'+period+'</span><span>'+d.join('')+' '+sum+'</span></div>');
+mine.filter(function(x){return x.period===period;}).forEach(function(x){var win=x.color===res?x.amount*2:0;
+if(win>0){setBal(bal()+win);addTx('Win',win,'5D');toast('🏆 ₹'+win);}else addTx('Loss',0,'5D');});
+document.getElementById('gb').textContent=bal().toFixed(2);period++;left=60;document.getElementById('per').textContent=period;mine=[];}},1000);}
+function trxPage(){setNav('home');var left=45,bet=10,mine=[],period=20261219000;
+view.innerHTML=head('TRX')+'<div style="text-align:center;font-size:12px;color:#888">Period <b id="per">'+period+'</b></div><div class="ring" id="ring">'+left+'</div>'+
+'<div class="circ"><button class="g" data-c="Green">Green 2x</button><button class="v" data-c="Violet">Violet 4.5x</button><button class="r" data-c="Red">Red 2x</button></div>'+
+'<div class="chips" id="chips">'+[10,100,1000].map(function(v){return '<button class="'+(v===10?'on':'')+'" data-b="'+v+'">₹'+v+'</button>';}).join('')+'</div>'+
+'<div style="display:flex;gap:10px;margin:0 14px;font-size:13px"><span style="flex:1">Bet ₹<b id="bt">10</b></span><span>Balance ₹<b id="gb">'+bal().toFixed(2)+'</b></span></div><div class="hist" id="hist" style="margin-top:10px"><div style="color:#999">Koi result nahi</div></div>';
+backWire();
+document.getElementById('chips').onclick=function(e){var b=e.target.closest('button');if(!b)return;bet=Number(b.dataset.b);
+document.querySelectorAll('#chips button').forEach(function(x){x.classList.toggle('on',x===b);});document.getElementById('bt').textContent=bet;};
+document.querySelectorAll('.circ button').forEach(function(b){b.onclick=function(){if(bal()<bet)return toast('Balance kam hai');
+setBal(bal()-bet);document.getElementById('gb').textContent=bal().toFixed(2);mine.push({period:period,color:b.dataset.c,amount:bet});
+addTx('Bet',-bet,'TRX');payCommission(localStorage.getItem(CUR),bet);toast('₹'+bet);};});
+clearInterval(gameT);
+gameT=setInterval(function(){left--;var r=document.getElementById('ring');if(!r)return clearInterval(gameT);r.textContent=left;
+if(left<=0){var hash=Math.random().toString(16).slice(2,10),last=parseInt(hash.slice(-1),16),res=last<7?'Green':last<13?'Red':'Violet';
+var h=document.getElementById('hist');if(h.querySelector('div[style]'))h.innerHTML='';
+h.insertAdjacentHTML('afterbegin','<div><span>#'+period+'</span><span>'+hash+'</span><span>'+res+'</span></div>');
+mine.filter(function(x){return x.period===period;}).forEach(function(x){var win=x.color===res?x.amount*(res==='Violet'?4.5:2):0;
+if(win>0){setBal(bal()+win);addTx('Win',win,'TRX');toast('🏆 ₹'+win);}else addTx('Loss',0,'TRX');});
+document.getElementById('gb').textContent=bal().toFixed(2);period++;left=45;document.getElementById('per').textContent=period;mine=[];}},1000);}
+function walletPage(){setNav('account');var uid=localStorage.getItem(CUR),f='All';
+var draw=function(){var list=read(TX,[]).filter(function(t){return t.uid===uid&&(f==='All'||t.type===f);});
+document.getElementById('txlist').innerHTML=list.length?list.map(function(t){return '<div class="item"><span>'+(t.type==='Win'?'🏆':t.type==='Deposit'?'⬇️':t.type==='Withdraw'?'⬆️':t.type==='Commission'?'🤝':'🎲')+'</span><div class="grow"><b>'+t.note+'</b><div style="color:#999;font-size:11px">'+new Date(t.time).toLocaleString()+'</div></div><span class="'+(t.amount>0?'win':'loss')+'">'+(t.amount>0?'+':'')+'₹'+Math.abs(t.amount).toFixed(0)+'</span><span class="tag '+(t.status==='Success'?'s':t.status==='Rejected'?'f':'p')+'">'+t.status+'</span></div>';}).join(''):'<div class="empty"><span class="e">🧾</span>Koi transaction nahi</div>';};
+view.innerHTML=head('Wallet')+'<div class="balcard"><div style="font-size:12px;opacity:.9">Balance</div><div class="b">₹'+bal().toFixed(2)+'</div><div style="display:flex;gap:10px;margin-top:12px"><button class="btn" style="background:#fff;color:#ff5252" id="d2">Deposit</button><button class="btn" style="background:rgba(0,0,0,.2)" id="w2">Withdraw</button></div></div>'+
+'<div class="pillrow" id="fl">'+['All','Deposit','Withdraw','Bet','Win','Commission'].map(function(x){return '<button class="'+(x===f?'on':'')+'" data-f="'+x+'">'+x+'</button>';}).join('')+'</div><div id="txlist"></div>';
+draw();backWire();
+document.getElementById('d2').onclick=function(){location.hash='#/deposit';};
+document.getElementById('w2').onclick=function(){location.hash='#/withdraw';};
+document.querySelectorAll('#fl button').forEach(function(b){b.onclick=function(){f=b.dataset.f;document.querySelectorAll('#fl button').forEach(function(x){x.classList.toggle('on',x===b);});draw();};});}
+function depositPage(){setNav('account');var amt=100,method='UPI App';
+view.innerHTML=head('Deposit')+'<div class="card"><div class="chips" id="am">'+[100,500,1000,5000].map(function(v){return '<button class="'+(v===100?'on':'')+'" data-v="'+v+'">₹'+v+'</button>';}).join('')+'</div>'+
+'<div class="field"><span class="pre">₹</span><input id="custom" inputmode="numeric" placeholder="Custom amount"></div>'+
+'<div class="pillrow" id="mt">'+['UPI App','UPI ID','QR'].map(function(m){return '<button class="'+(m===method?'on':'')+'" data-m="'+m+'">'+m+'</button>';}).join('')+'</div>'+
+'<div id="mbody"></div><div class="field"><input id="utr" placeholder="UTR / Reference"></div><button class="btn" id="sub">Submit Deposit</button><p style="font-size:11px;color:#999;text-align:center;margin:10px 0 0">Admin approve karega</p></div>';
+var body=function(){var upi='upi://pay?pa=indiaclub@upi&pn=INDIA%20CLUB&am='+amt+'&cu=INR';
+var qr='https://api.qrserver.com/v1/create-qr-code/?size=160x160&data='+encodeURIComponent(upi);
+document.getElementById('mbody').innerHTML=method==='QR'?'<img class="qr" src="'+qr+'">':method==='UPI App'?'<div style="display:flex;gap:8px;margin:8px 0"><a class="mini redb" style="flex:1;text-align:center;padding:12px;text-decoration:none" href="'+upi+'">GPay</a><a class="mini redb" style="flex:1;text-align:center;padding:12px;text-decoration:none" href="'+upi+'">PhonePe</a><a class="mini redb" style="flex:1;text-align:center;padding:12px;text-decoration:none" href="'+upi+'">Paytm</a></div>':'<div class="upibox"><b>indiaclub@upi</b><button class="mini redb" id="cp">Copy</button></div>';
+var cp=document.getElementById('cp');if(cp)cp.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText('indiaclub@upi');toast('Copied');};};
+body();backWire('#/wallet');
+document.getElementById('am').onclick=function(e){var b=e.target.closest('button');if(!b)return;amt=Number(b.dataset.v);
+document.querySelectorAll('#am button').forEach(function(x){x.classList.toggle('on',x===b);});document.getElementById('custom').value='';body();};
+document.getElementById('custom').oninput=function(e){amt=Number(e.target.value)||0;document.querySelectorAll('#am button').forEach(function(x){x.classList.remove('on');});body();};
+document.getElementById('mt').onclick=function(e){var b=e.target.closest('button');if(!b)return;method=b.dataset.m;
+document.querySelectorAll('#mt button').forEach(function(x){x.classList.toggle('on',x===b);});body();};
+document.getElementById('sub').onclick=function(){if(amt<100)return toast('Minimum ₹100');
+if(document.getElementById('utr').value.trim().length<6)return toast('Valid UTR');
+addTx('Deposit',amt,'Deposit · '+method,'Pending');addNote(localStorage.getItem(CUR),'Deposit ₹'+amt,'Approval ka wait');
+openModal('<div class="mbox"><div style="font-size:40px">✅</div><b>Request bheji</b><p style="font-size:12px;color:#888">₹'+amt+' · Pending</p><button class="btn" style="margin-top:14px" id="ok">OK</button></div>');
+document.getElementById('ok').onclick=function(){closeModal();location.hash='#/wallet';};};}
+function withdrawPage(){setNav('account');var uid=localStorage.getItem(CUR),banks=read(BANKS,[]).filter(function(b){return b.uid===uid;});
+view.innerHTML=head('Withdraw')+'<div class="card"><div style="text-align:center;font-size:12px;color:#888">Available</div><div style="text-align:center;font-size:24px;font-weight:800;margin-bottom:10px">₹'+bal().toFixed(2)+'</div>'+
+'<div class="field"><span class="pre">₹</span><input id="amt" inputmode="numeric" placeholder="Amount (min ₹200)"></div>'+
+(banks.length?'<div class="field"><select>'+banks.map(function(b){return '<option>'+b.bank+' · '+b.acc.slice(-4)+'</option>';}).join('')+'</select></div>':'<div class="field" style="color:#999;font-size:13px">Bank card nahi — <a href="#/banks" style="color:#ff5252">add karo</a></div>')+
+'<button class="btn" id="sub">Request Withdrawal</button><p style="font-size:11px;color:#999;text-align:center;margin:10px 0 0">Min ₹200</p></div>';
+backWire('#/wallet');
+document.getElementById('sub').onclick=function(){var a=Number(document.getElementById('amt').value);
+if(!a||a<200)return toast('Minimum ₹200');if(a>bal())return toast('Balance kam hai');if(!banks.length)return toast('Pehle bank card add karo');
+setBal(bal()-a);addTx('Withdraw',-a,'Withdrawal','Processing');addNote(localStorage.getItem(CUR),'Withdrawal ₹'+a,'Balance hold');
+openModal('<div class="mbox"><div style="font-size:40px">🏦</div><b>Request bheji</b><p style="font-size:12px;color:#888">₹'+a+' hold</p><button class="btn" style="margin-top:14px" id="ok">OK</button></div>');
+document.getElementById('ok').onclick=function(){closeModal();location.hash='#/wallet';};};}
+function banksPage(){setNav('account');var uid=localStorage.getItem(CUR),banks=read(BANKS,[]).filter(function(b){return b.uid===uid;});
+view.innerHTML=head('Bank Cards')+(banks.length?banks.map(function(b){return '<div class="item"><span>🏦</span><div class="grow"><b>'+b.bank+'</b><div style="color:#999;font-size:11px">'+b.acc+' · '+b.ifsc+'</div></div><button class="mini redb del" data-id="'+b.id+'">Del</button></div>';}).join(''):'<div class="empty"><span class="e">🏦</span>Koi card nahi</div>')+
+'<div class="card"><b style="font-size:14px">Naya card</b><div class="field" style="margin-top:10px"><input id="hn" placeholder="Holder name"></div><div class="field"><input id="an" inputmode="numeric" placeholder="Account number"></div><div class="field"><input id="if" placeholder="IFSC"></div><div class="field"><input id="bn" placeholder="Bank name"></div><button class="btn" id="add">Save</button></div>';
+backWire('#/account');
+document.querySelectorAll('.del').forEach(function(b){b.onclick=function(){write(BANKS,read(BANKS,[]).filter(function(x){return x.id!==b.dataset.id;}));banksPage();toast('Delete');};});
+document.getElementById('add').onclick=function(){var hn=document.getElementById('hn').value.trim(),an=document.getElementById('an').value.trim(),ifc=document.getElementById('if').value.trim(),bn=document.getElementById('bn').value.trim();
+if(!hn||!an||!ifc||!bn)return toast('Saare field bharo');
+var a=read(BANKS,[]);a.push({id:'b'+Date.now(),uid:uid,holder:hn,acc:an,ifsc:ifc,bank:bn});write(BANKS,a);banksPage();toast('Save');};}
+function referralPage(){setNav('account');var m=me()||{code:'IC0000',id:''},invited=users().filter(function(u){return u.ref===m.id;});
+var comm=read(TX,[]).filter(function(t){return t.uid===m.id&&t.type==='Commission';}).reduce(function(s,t){return s+t.amount;},0);
+view.innerHTML=head('Refer &amp; Earn')+'<div class="card" style="text-align:center"><div style="font-size:13px;color:#888">Invite code</div><div style="font-size:24px;font-weight:800;letter-spacing:2px;margin:6px 0">'+m.code+'</div><button class="btn" id="cp">Copy Code</button></div>'+
+'<div class="stats"><div class="stat"><b>'+invited.length+'</b>Invited</div><div class="stat"><b>₹'+comm.toFixed(2)+'</b>Commission</div><div class="stat"><b>0.5%</b>Rate</div></div>'+
+'<div class="card"><div class="item" style="margin:10px 0"><div class="grow">L1</div><b>0.5%</b></div><div class="item" style="margin:10px 0"><div class="grow">L2</div><b>0.2%</b></div><div class="item" style="margin:10px 0"><div class="grow">L3</div><b>0.1%</b></div></div>';
+backWire('#/account');
+document.getElementById('cp').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(m.code);toast('Copied');};}
+function notificationsPage(){setNav('account');var uid=localStorage.getItem(CUR),list=read(NOTES,[]).filter(function(n){return n.uid===uid;});
+view.innerHTML=head('Notifications')+(list.length?list.map(function(n){return '<div class="item"><span>🔔</span><div class="grow"><b>'+n.t+'</b><div style="color:#999;font-size:11px">'+n.d+'</div></div></div>';}).join(''):'<div class="empty"><span class="e">🔔</span>Koi notification nahi</div>');
+backWire();var all=read(NOTES,[]);all.forEach(function(n){if(n.uid===uid)n.read=true;});write(NOTES,all);}
+function activityPage(){setNav('activity');var uid=localStorage.getItem(CUR);
+var tx=read(TX,[]).filter(function(t){return t.uid===uid&&(t.type==='Bet'||t.type==='Win'||t.type==='Loss');}).slice(0,25);
+view.innerHTML=head('Bet History')+(tx.length?tx.map(function(t){return '<div class="item"><span>🎲</span><div class="grow"><b>'+t.note+'</b><div style="color:#999;font-size:11px">'+new Date(t.time).toLocaleString()+'</div></div><span class="'+(t.type==='Win'?'win':'loss')+'">'+(t.amount>0?'+₹'+t.amount.toFixed(0):t.type==='Bet'?'-₹'+Math.abs(t.amount):'—')+'</span></div>';}).join(''):'<div class="empty"><span class="e">🎲</span>Koi bet nahi</div>');
+backWire();}
+function promotionPage(){setNav('promotion');
+var o=[['First Deposit Bonus 10%','#/deposit'],['Daily Check-in ₹20','#/wheel'],['Invite &amp; Earn ₹100','#/referral'],['Spin Wheel ₹500','#/wheel'],['VIP Level Up','#/vip'],['Bet Rebate 0.5%','#/vip']];
+view.innerHTML=head('Promotion')+o.map(function(x){return '<div class="item"><span>🎁</span><div class="grow">'+x[0]+'</div><button class="mini redb go" data-h="'+x[1]+'">Open</button></div>';}).join('');
+backWire();document.querySelectorAll('.go').forEach(function(b){b.onclick=function(){location.hash=b.dataset.h;};});}
+function wheelPage(){setNav('promotion');
+view.innerHTML=head('Spin Wheel')+'<div class="card" style="text-align:center"><div style="font-size:60px">🎡</div><p style="font-size:13px;color:#666">Din me ek free spin — ₹10 se ₹500</p><button class="btn" id="sp">Spin</button></div>';
+backWire();
+document.getElementById('sp').onclick=function(){var last=Number(localStorage.getItem('ic_spin')||0);
+if(Date.now()-last<86400000)return toast('Aaj ho chuka');
+var amt=[10,20,50,100,200,500][Math.floor(Math.random()*6)];
+localStorage.setItem('ic_spin',Date.now());setBal(bal()+amt);addTx('Win',amt,'Spin reward');toast('🎉 ₹'+amt);};}
+function vipPage(){setNav('account');var uid=localStorage.getItem(CUR);
+var total=read(TX,[]).filter(function(t){return t.uid===uid&&t.type==='Bet';}).reduce(function(s,t){return s+Math.abs(t.amount);},0);
+view.innerHTML=head('VIP Privileges')+'<div class="card" style="text-align:center"><div style="font-size:44px">👑</div><b>VIP Level '+Math.min(5,1+Math.floor(total/5000))+'</b><p style="font-size:12px;color:#888">Total bet ₹'+total.toFixed(0)+'</p></div>'+
+[1,2,3,4,5].map(function(l){return '<div class="item"><span>⭐</span><div class="grow">Level '+l+'</div><span style="color:#999;font-size:11px">Rebate '+(l*0.1).toFixed(1)+'%</span></div>';}).join('');
+backWire('#/account');}
+function supportPage(){setNav('account');
+var faq=[['Deposit kab?','Admin approve karte hi.'],['Withdrawal kab?','10 AM – 8 PM.'],['Minimum?','Deposit ₹100, withdraw ₹200.'],['KYC?','₹5,000+ pe PAN.'],['Ek UTR do baar?','Nahi.'],['Result fair?','Server se.'],['Account band?','Support se baat.'],['Bonus kab?','24 ghante me.']];
+view.innerHTML=head('Customer Service')+'<div class="card"><div class="item" style="margin:0 0 8px"><span>✈️</span><div class="grow">Telegram</div><button class="mini redb">Open</button></div><div class="item" style="margin:0"><span>✉️</span><div class="grow">support@indiaclub.in</div><button class="mini redb" id="cp">Copy</button></div></div>'+
+faq.map(function(f){return '<details class="faq"><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>';}).join('');
+backWire('#/account');
+document.getElementById('cp').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText('support@indiaclub.in');toast('Copied');};}
+function noticePage(){setNav('account');
+var list=read('ic_notices',[{t:'Welcome to INDIA CLUB',d:'Pehli deposit pe 10% bonus'},{t:'Withdrawal timing',d:'10 AM se 8 PM'},{t:'Win Go 10Min live',d:'Naya game'}]);
+view.innerHTML=head('Notice Board')+list.map(function(n){return '<div class="item"><span>📢</span><div class="grow"><b>'+n.t+'</b><div style="color:#999;font-size:11px">'+n.d+'</div></div></div>';}).join('');
+backWire();}
+function legalPage(){setNav('account');
+view.innerHTML=head('About &amp; Legal')+'<div class="card" style="font-size:13px;line-height:1.7;color:#555"><b>18+</b> sirf.<br><br><b>Terms</b> Ek UTR ek baar.<br><br><b>Refund</b> Reject pe paisa wapas.<br><br><b>Privacy</b> Sirf mobile aur bank detail.<br><br><b>Responsible Gaming</b> Budget fix karo.</div>';
+backWire('#/account');}
+function securityPage(){setNav('account');
+view.innerHTML=head('Security')+'<div class="card"><div class="field"><input id="op" type="password" placeholder="Purana password"></div><div class="field"><input id="np" type="password" placeholder="Naya password"></div><button class="btn" id="sv">Badlo</button></div>';
+backWire('#/account');
+document.getElementById('sv').onclick=function(){var m=me(),op=document.getElementById('op').value,np=document.getElementById('np').value;
+if(!m)return;if(m.pass&&m.pass!==op)return toast('Galat purana');if(np.length<6)return toast('6+ characters');
+var u=users(),x=u.find(function(y){return y.id===m.id;});x.pass=np;write(USERS,u);toast('Badal gaya');};}
+function accountPage(){setNav('account');var m=me()||{mobile:'-',code:'-'};
+view.innerHTML='<div class="acc"><div class="av">👤</div><b>'+m.mobile+'</b><div style="font-size:12px;opacity:.85">UID '+m.code+'</div><div style="margin-top:10px;font-size:18px;font-weight:800">₹'+bal().toFixed(2)+'</div></div>'+
+'<div class="item" id="mwal"><span>💰</span><div class="grow">Wallet</div><span style="color:#999">›</span></div><div class="item" id="mbank"><span>🏦</span><div class="grow">Bank cards</div><span style="color:#999">›</span></div><div class="item" id="mref"><span>🎯</span><div class="grow">Refer &amp; Earn</div><span style="color:#999">›</span></div><div class="item" id="mvip"><span>👑</span><div class="grow">VIP</div><span style="color:#999">›</span></div><div class="item" id="mnote"><span>🔔</span><div class="grow">Notifications</div>'+(unread()?'<span class="badge" style="position:static">'+unread()+'</span>':'')+'<span style="color:#999">›</span></div><div class="item" id="mnotice"><span>📢</span><div class="grow">Notice board</div><span style="color:#999">›</span></div><div class="item" id="msup"><span>🎧</span><div class="grow">Customer service</div><span style="color:#999">›</span></div><div class="item" id="msec"><span>🔒</span><div class="grow">Security</div><span style="color:#999">›</span></div><div class="item" id="mabout"><span>ℹ️</span><div class="grow">About &amp; Legal</div><span style="color:#999">›</span></div><div class="item" id="madm"><span>⚙️</span><div class="grow">Admin panel</div><span style="color:#999">›</span></div><div class="item" id="mdl"><span>💾</span><div class="grow">File save karo</div><span style="color:#999">›</span></div>'+
+'<div style="margin:14px"><button class="btn" id="out">Logout</button></div>';
+var go=function(i,h){document.getElementById(i).onclick=function(){location.hash=h;};};
+go('mwal','#/wallet');go('mbank','#/banks');go('mref','#/referral');go('mvip','#/vip');go('mnote','#/notifications');go('mnotice','#/notice');go('msup','#/support');go('msec','#/security');go('mabout','#/legal');go('madm','#/admin');
+document.getElementById('mdl').onclick=download;
+document.getElementById('out').onclick=function(){localStorage.removeItem(CUR);location.hash='#/login';};}
+function adminLogin(){setNav(null);
+view.innerHTML='<div class="adminhd"><b>⚙️ ADMIN</b></div><div class="card"><div class="field"><input id="ap" type="password" placeholder="Admin password"></div><button class="btn dark" id="al">Login</button><p style="font-size:11px;color:#999;text-align:center;margin-top:10px">admin123</p></div>';
+document.getElementById('al').onclick=function(){if(document.getElementById('ap').value!=='admin123')return toast('Galat');localStorage.setItem(ADM,'1');location.hash='#/admin/dash';};}
+function adminDash(){setNav(null);var tx=read(TX,[]);
+var pd=tx.filter(function(t){return t.type==='Deposit'&&t.status==='Pending';}).length;
+var pw=tx.filter(function(t){return t.type==='Withdraw'&&t.status==='Processing';}).length;
+view.innerHTML='<div class="adminhd"><b>⚙️ ADMIN</b><button class="mini redb" id="ao">Logout</button></div>'+
+'<div class="stats" style="margin:14px"><div class="stat"><b>'+users().length+'</b>Users</div><div class="stat"><b>₹'+users().reduce(function(s,u){return s+u.balance;},0).toFixed(0)+'</b>Total</div></div>'+
+'<div class="item" id="ad"><span>⬇️</span><div class="grow">Deposits pending</div><b>'+pd+'</b></div><div class="item" id="aw"><span>⬆️</span><div class="grow">Withdrawals pending</div><b>'+pw+'</b></div><div class="item" id="au"><span>👥</span><div class="grow">Users</div><span style="color:#999">›</span></div><div class="item" id="at"><span>🧾</span><div class="grow">Transactions</div><span style="color:#999">›</span></div><div class="item" id="an"><span>📢</span><div class="grow">Notice edit</div><span style="color:#999">›</span></div><div class="item" id="ar"><span>🎯</span><div class="grow">Next result</div><span style="color:#999">›</span></div>';
+var go=function(i,h){document.getElementById(i).onclick=function(){location.hash=h;};};
+go('ad','#/admin/deposits');go('aw','#/admin/withdraws');go('au','#/admin/users');go('at','#/admin/tx');go('an','#/admin/notice');go('ar','#/admin/result');
+document.getElementById('ao').onclick=function(){localStorage.removeItem(ADM);location.hash='#/login';};}
+function adminDeposits(){var list=read(TX,[]).filter(function(t){return t.type==='Deposit'&&t.status==='Pending';});
+view.innerHTML='<div class="adminhd"><b>Deposits</b><button class="mini redb" id="bk">Back</button></div>'+
+(list.length?list.map(function(t){var u=users().find(function(x){return x.id===t.uid;})||{mobile:'?'};
+return '<div class="item"><div class="grow"><b>₹'+t.amount+'</b> · '+u.mobile+'</div><button class="mini green ok" data-t="'+t.time+'">OK</button><button class="mini redb no" data-t="'+t.time+'">Rej</button></div>';}).join(''):'<div class="empty">Koi pending nahi</div>');
+document.getElementById('bk').onclick=function(){location.hash='#/admin/dash';};
+document.querySelectorAll('.ok').forEach(function(b){b.onclick=function(){var t=read(TX,[]),x=t.find(function(i){return i.time==b.dataset.t;});if(!x)return;
+x.status='Success';write(TX,t);addToUser(x.uid,x.amount);addNote(x.uid,'Deposit approved ₹'+x.amount,'Balance add');toast('OK');adminDeposits();};});
+document.querySelectorAll('.no').forEach(function(b){b.onclick=function(){var t=read(TX,[]),x=t.find(function(i){return i.time==b.dataset.t;});if(!x)return;
+x.status='Rejected';write(TX,t);addNote(x.uid,'Deposit rejected','Reject');toast('Reject');adminDeposits();};});}
+function adminWithdraws(){var list=read(TX,[]).filter(function(t){return t.type==='Withdraw'&&t.status==='Processing';});
+view.innerHTML='<div class="adminhd"><b>Withdrawals</b><button class="mini redb" id="bk">Back</button></div>'+
+(list.length?list.map(function(t){var u=users().find(function(x){return x.id===t.uid;})||{mobile:'?'};
+return '<div class="item"><div class="grow"><b>₹'+Math.abs(t.amount)+'</b> · '+u.mobile+'</div><button class="mini green ok" data-t="'+t.time+'">Pay</button><button class="mini redb no" data-t="'+t.time+'">Rej</button></div>';}).join(''):'<div class="empty">Koi pending nahi</div>');
+document.getElementById('bk').onclick=function(){location.hash='#/admin/dash';};
+document.querySelectorAll('.ok').forEach(function(b){b.onclick=function(){var t=read(TX,[]),x=t.find(function(i){return i.time==b.dataset.t;});if(!x)return;
+x.status='Success';write(TX,t);addNote(x.uid,'Withdrawal paid','Paid');toast('Paid');adminWithdraws();};});
+document.querySelectorAll('.no').forEach(function(b){b.onclick=function(){var t=read(TX,[]),x=t.find(function(i){return i.time==b.dataset.t;});if(!x)return;
+x.status='Rejected';write(TX,t);addToUser(x.uid,Math.abs(x.amount));addNote(x.uid,'Withdrawal rejected','Refund');toast('Refund');adminWithdraws();};});}
+function adminUsers(){
+view.innerHTML='<div class="adminhd"><b>Users</b><button class="mini redb" id="bk">Back</button></div>'+
+users().map(function(u){return '<div class="item"><span>👤</span><div class="grow"><b>'+u.mobile+'</b><div style="color:#999;font-size:11px">₹'+u.balance.toFixed(2)+'</div></div><button class="mini green add" data-i="'+u.id+'">+500</button><button class="mini orange cut" data-i="'+u.id+'">-500</button></div>';}).join('');
+document.getElementById('bk').onclick=function(){location.hash='#/admin/dash';};
+document.querySelectorAll('.add').forEach(function(b){b.onclick=function(){addToUser(b.dataset.i,500);toast('+500');adminUsers();};});
+document.querySelectorAll('.cut').forEach(function(b){b.onclick=function(){addToUser(b.dataset.i,-500);toast('-500');adminUsers();};});}
+function adminTx(){var list=read(TX,[]).slice(0,60);
+view.innerHTML='<div class="adminhd"><b>Transactions</b><button class="mini redb" id="bk">Back</button></div>'+
+(list.length?list.map(function(t){var u=users().find(function(x){return x.id===t.uid;})||{mobile:'?'};
+return '<div class="item"><div class="grow"><b>'+t.type+'</b> · '+u.mobile+'<div style="color:#999;font-size:11px">'+t.note+'</div></div><span class="tag '+(t.status==='Success'?'s':t.status==='Rejected'?'f':'p')+'">'+t.status+'</span></div>';}).join(''):'<div class="empty">Kuch nahi</div>');
+document.getElementById('bk').onclick=function(){location.hash='#/admin/dash';};}
+function adminNotice(){
+view.innerHTML='<div class="adminhd"><b>Notice</b><button class="mini redb" id="bk">Back</button></div><div class="card"><div class="field"><input id="nt" value="'+(localStorage.getItem(NOTICE)||'')+'"></div><button class="btn dark" id="sv">Save</button></div>';
+document.getElementById('bk').onclick=function(){location.hash='#/admin/dash';};
+document.getElementById('sv').onclick=function(){localStorage.setItem(NOTICE,document.getElementById('nt').value);toast('Save');};}
+function adminResult(){
+view.innerHTML='<div class="adminhd"><b>Next result</b><button class="mini redb" id="bk">Back</button></div><div class="card">'+
+['Green','Red','Violet'].map(function(c){return '<button class="btn" style="margin-bottom:8px;background:'+(c==='Green'?'#12b76a':c==='Red'?'#ff5252':'#7c3aed')+'" data-c="'+c+'">'+c+'</button>';}).join('')+
+'<button class="btn ghost" id="cl">Clear</button></div>';
+document.getElementById('bk').onclick=function(){location.hash='#/admin/dash';};
+document.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){localStorage.setItem(NEXT,b.dataset.c);toast(b.dataset.c);adminResult();};});
+document.getElementById('cl').onclick=function(){localStorage.removeItem(NEXT);toast('Clear');adminResult();};}
+function download(){var html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+var b=new Blob([html],{type:'text/html'}),a=document.createElement('a');
+a.href=URL.createObjectURL(b);a.download='india-club.html';
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(function(){URL.revokeObjectURL(a.href);},4000);toast('File save ho rahi hai');}
+function router(){clearInterval(carT);clearInterval(gameT);clearInterval(aviT);closeModal();
+var p=(location.hash.replace(/^#\/?/,'')||'login').split('/'),r=p[0],sub=p[1];
+var logged=!!localStorage.getItem(CUR),adm=localStorage.getItem(ADM)==='1';
+if(r==='admin'){if(!adm&&sub!=='')return adminLogin();
+if(sub==='deposits')return adminDeposits();if(sub==='withdraws')return adminWithdraws();
+if(sub==='users')return adminUsers();if(sub==='tx')return adminTx();
+if(sub==='notice')return adminNotice();if(sub==='result')return adminResult();
+return adm?adminDash():adminLogin();}
+if(!logged&&r!=='login'&&r!=='register'&&r!=='forgot')return location.hash='#/login';
+var M={login:loginPage,register:registerPage,forgot:forgotPage,home:homePage,wallet:walletPage,deposit:depositPage,withdraw:withdrawPage,banks:banksPage,referral:referralPage,notifications:notificationsPage,notice:noticePage,activity:activityPage,promotion:promotionPage,wheel:wheelPage,vip:vipPage,support:supportPage,security:securityPage,legal:legalPage,account:accountPage};
+if(M[r])return M[r]();
+if(r==='game')return gamePage(sub);if(r==='crash')return crashPage(sub);
+if(r==='k3')return k3Page();if(r==='5d')return fiveDPage();if(r==='trx')return trxPage();
+if(r==='slots')return slotPage(sub);if(r==='fish')return fishPage(sub);
+if(r==='sport')return sportPage(sub);if(r==='card')return cardPage(sub);
+if(r==='mines')return minesPage(sub);if(r==='plinko')return plinkoPage(sub);
+if(r==='quick')return quickPage(sub);
+location.hash='#/home';}
+nav.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){location.hash='#/'+b.dataset.go;};});
+document.getElementById('coin').onclick=function(){var last=Number(localStorage.getItem(CLAIM)||0);
+if(Date.now()-last<60000)return toast('Abhi claim ho chuka');
+localStorage.setItem(CLAIM,Date.now());setBal(bal()+500);addTx('Win',500,'Daily reward');
+toast('₹500 mila');if(location.hash.indexOf('home')>-1)homePage();};
+window.addEventListener('hashchange',router);
+router();
+})();
+</script></body></html>
